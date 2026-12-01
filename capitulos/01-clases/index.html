@@ -1,0 +1,3550 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Curso de fundamentos de la programación orientada a objetos con Java, como base para el diseño con UML">
+      
+      
+      
+        <link rel="canonical" href="https://rlrprofe.github.io/poo/capitulos/01-clases/">
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../02-objetos/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>1. Clases - POO · Programación Orientada a Objetos</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-clases" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="POO · Programación Orientada a Objetos" class="md-header__button md-logo" aria-label="POO · Programación Orientada a Objetos" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            POO · Programación Orientada a Objetos
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. Clases
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/rlrprofe/poo" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rlrprofe/poo
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="POO · Programación Orientada a Objetos" class="md-nav__button md-logo" aria-label="POO · Programación Orientada a Objetos" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    POO · Programación Orientada a Objetos
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/rlrprofe/poo" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rlrprofe/poo
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte I · Elementos de la POO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parte I · Elementos de la POO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Clases
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Clases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-pensar-en-objetos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Pensar en objetos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-del-mundo-real-a-la-simulacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Del mundo real a la simulación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-que-es-una-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Qué es una clase
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3. Qué es una clase">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#abstraccion-seleccionar-los-aspectos-relevantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Abstracción: seleccionar los aspectos relevantes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-componentes-de-una-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4. Componentes de una clase
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4. Componentes de una clase">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atributos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atributos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metodos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipos-de-metodos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos de métodos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constructores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-la-clase-coche-en-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5. La clase Coche en Java
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.5. La clase Coche en Java">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estructura-de-una-clase-en-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura de una clase en Java
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Estructura de una clase en Java">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#declaracion-de-una-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declaración de una clase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convenciones-de-nomenclatura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Convenciones de nomenclatura
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atributos-en-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atributos en Java
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Atributos en Java">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#declaracion-de-atributos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declaración de atributos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modificadores-de-acceso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modificadores de acceso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#valores-por-defecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Valores por defecto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-modificador-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El modificador final
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metodos-en-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos en Java
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Métodos en Java">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#declaracion-de-metodos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declaración de métodos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parametros-y-argumentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parámetros y argumentos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metodos-que-no-devuelven-un-valor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos que no devuelven un valor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metodos-que-devuelven-un-valor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos que devuelven un valor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metodos-de-consulta-y-modificacion-getters-y-setters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos de consulta y modificación (getters y setters)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constructores_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructores
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Constructores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#declaracion-de-un-constructor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declaración de un constructor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inicializacion-de-los-atributos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inicialización de los atributos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-referencia-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La referencia this
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constructor-por-defecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructor por defecto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constructor-sin-parametros-y-constructor-parametrizado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructor sin parámetros y constructor parametrizado
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#firma-y-sobrecarga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firma y sobrecarga
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Firma y sobrecarga">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#firma-de-un-metodo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firma de un método
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#firma-de-un-constructor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firma de un constructor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sobrecarga-de-metodos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sobrecarga de métodos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sobrecarga-de-constructores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sobrecarga de constructores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invocacion-de-constructores-mediante-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invocación de constructores mediante this()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#miembros-de-instancia-y-miembros-de-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Miembros de instancia y miembros de clase
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Miembros de instancia y miembros de clase">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-modificador-static" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El modificador static
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atributos-de-instancia-y-atributos-de-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atributos de instancia y atributos de clase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metodos-de-instancia-y-metodos-de-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos de instancia y métodos de clase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constantes-de-clase-static-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constantes de clase (static final)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diferencias-entre-miembros-de-instancia-y-de-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diferencias entre miembros de instancia y de clase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#restricciones-de-los-metodos-estaticos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restricciones de los métodos estáticos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#representacion-textual-de-un-objeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Representación textual de un objeto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Representación textual de un objeto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-metodo-tostring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El método toString()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-anotacion-override" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La anotación @Override
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#representacion-de-una-clase-mediante-uml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Representación de una clase mediante UML
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Representación de una clase mediante UML">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estructura-del-diagrama-de-clases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura del diagrama de clases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#representacion-de-atributos-y-metodos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Representación de atributos y métodos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#representacion-de-la-visibilidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Representación de la visibilidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#representacion-de-miembros-estaticos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Representación de miembros estáticos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagrama-uml-de-la-clase-coche" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrama UML de la clase Coche
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implementacion-completa-de-la-clase-coche" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementación completa de la clase Coche
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Implementación completa de la clase Coche">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#codigo-fuente-completo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Código fuente completo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#identificacion-de-los-componentes-de-la-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identificación de los componentes de la clase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buenas-practicas-de-programacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buenas prácticas de programación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resumen-del-capitulo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resumen del capítulo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actividades
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-objetos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Objetos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte II · Principios de la POO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parte II · Principios de la POO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-encapsulacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Encapsulación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-herencia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Herencia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-polimorfismo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Polimorfismo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte III · Relaciones entre objetos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parte III · Relaciones entre objetos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-relaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Relaciones entre objetos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte IV · Puesta en práctica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parte IV · Puesta en práctica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-caso-practico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Caso práctico integrado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-puente-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Puente hacia UML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anexos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../anexos/glosario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glosario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../anexos/mapa-mental/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapa mental
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-pensar-en-objetos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Pensar en objetos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-del-mundo-real-a-la-simulacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Del mundo real a la simulación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-que-es-una-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Qué es una clase
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3. Qué es una clase">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#abstraccion-seleccionar-los-aspectos-relevantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Abstracción: seleccionar los aspectos relevantes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-componentes-de-una-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4. Componentes de una clase
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4. Componentes de una clase">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atributos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atributos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metodos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipos-de-metodos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos de métodos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constructores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-la-clase-coche-en-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5. La clase Coche en Java
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.5. La clase Coche en Java">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estructura-de-una-clase-en-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura de una clase en Java
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Estructura de una clase en Java">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#declaracion-de-una-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declaración de una clase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convenciones-de-nomenclatura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Convenciones de nomenclatura
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atributos-en-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atributos en Java
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Atributos en Java">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#declaracion-de-atributos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declaración de atributos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modificadores-de-acceso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modificadores de acceso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#valores-por-defecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Valores por defecto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-modificador-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El modificador final
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metodos-en-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos en Java
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Métodos en Java">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#declaracion-de-metodos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declaración de métodos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parametros-y-argumentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parámetros y argumentos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metodos-que-no-devuelven-un-valor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos que no devuelven un valor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metodos-que-devuelven-un-valor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos que devuelven un valor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metodos-de-consulta-y-modificacion-getters-y-setters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos de consulta y modificación (getters y setters)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constructores_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructores
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Constructores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#declaracion-de-un-constructor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declaración de un constructor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inicializacion-de-los-atributos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inicialización de los atributos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-referencia-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La referencia this
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constructor-por-defecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructor por defecto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constructor-sin-parametros-y-constructor-parametrizado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructor sin parámetros y constructor parametrizado
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#firma-y-sobrecarga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firma y sobrecarga
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Firma y sobrecarga">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#firma-de-un-metodo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firma de un método
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#firma-de-un-constructor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firma de un constructor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sobrecarga-de-metodos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sobrecarga de métodos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sobrecarga-de-constructores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sobrecarga de constructores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invocacion-de-constructores-mediante-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invocación de constructores mediante this()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#miembros-de-instancia-y-miembros-de-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Miembros de instancia y miembros de clase
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Miembros de instancia y miembros de clase">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-modificador-static" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El modificador static
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atributos-de-instancia-y-atributos-de-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atributos de instancia y atributos de clase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metodos-de-instancia-y-metodos-de-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos de instancia y métodos de clase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constantes-de-clase-static-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constantes de clase (static final)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diferencias-entre-miembros-de-instancia-y-de-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diferencias entre miembros de instancia y de clase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#restricciones-de-los-metodos-estaticos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restricciones de los métodos estáticos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#representacion-textual-de-un-objeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Representación textual de un objeto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Representación textual de un objeto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-metodo-tostring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El método toString()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-anotacion-override" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La anotación @Override
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#representacion-de-una-clase-mediante-uml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Representación de una clase mediante UML
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Representación de una clase mediante UML">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estructura-del-diagrama-de-clases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura del diagrama de clases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#representacion-de-atributos-y-metodos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Representación de atributos y métodos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#representacion-de-la-visibilidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Representación de la visibilidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#representacion-de-miembros-estaticos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Representación de miembros estáticos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagrama-uml-de-la-clase-coche" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrama UML de la clase Coche
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implementacion-completa-de-la-clase-coche" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementación completa de la clase Coche
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Implementación completa de la clase Coche">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#codigo-fuente-completo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Código fuente completo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#identificacion-de-los-componentes-de-la-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identificación de los componentes de la clase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buenas-practicas-de-programacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buenas prácticas de programación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resumen-del-capitulo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resumen del capítulo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actividades
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="1-clases">1. Clases<a class="headerlink" href="#1-clases" title="Permanent link">&para;</a></h1>
+<h2 id="11-pensar-en-objetos">1.1. Pensar en objetos<a class="headerlink" href="#11-pensar-en-objetos" title="Permanent link">&para;</a></h2>
+<p>Cuando programas de forma tradicional piensas en <strong>los pasos</strong> que debe seguir el programa: leer un dato, calcular, mostrar el resultado. La <strong>programación orientada a objetos</strong> (POO) cambia la pregunta: ¿<strong>qué entidades intervienen en el problema y cómo se relacionan entre sí?</strong></p>
+<p>Un programa orientado a objetos representa un modelo simplificado de una parte de la realidad o del problema que se desea resolver. Está formado por <strong>objetos</strong> que colaboran enviándose <strong>mensajes</strong>: cada objeto puede realizar determinadas operaciones y solicitar a otros objetos que realicen las suyas. En Java, esta interacción se realiza habitualmente mediante la invocación de métodos. Cada objeto es una <strong>instancia</strong> de una <strong>clase</strong>, y las clases pueden establecer relaciones entre sí, entre ellas la <strong>herencia</strong>. Esta descripción recoge las ideas fundamentales de la definición clásica de Grady Booch.</p>
+<div class="admonition note">
+<p class="admonition-title">El hilo conductor del curso: los vehículos</p>
+<p>Todos los ejemplos del curso se desarrollan en el contexto de una empresa de alquiler de vehículos. Partiremos de la clase <code>Coche</code> e incorporaremos progresivamente camiones, conductores, alquileres y una flota completa.</p>
+</div>
+<h2 id="12-del-mundo-real-a-la-simulacion">1.2. Del mundo real a la simulación<a class="headerlink" href="#12-del-mundo-real-a-la-simulacion" title="Permanent link">&para;</a></h2>
+<p>Imagina un concesionario que dispone de varios coches. Cada uno de ellos es una entidad diferenciada del mundo real y posee unas <strong>características propias</strong>, como su matrícula, su marca o su color, así como un <strong>estado</strong> en un momento determinado: puede estar parado o circulando a cierta velocidad.</p>
+<p>Además, cada coche presenta un <strong>comportamiento</strong>, que se manifiesta a través de las operaciones que puede realizar: arrancar, acelerar o frenar.</p>
+<p>La POO traslada estas ideas al software:</p>
+<table>
+<thead>
+<tr>
+<th>En el mundo real, un coche tiene...</th>
+<th>En el programa, un objeto tiene...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Una identidad que permite distinguirlo de los demás coches</td>
+<td>Una <strong>identidad</strong> propia, independiente de los valores de sus atributos</td>
+</tr>
+<tr>
+<td>Características como marca, modelo, color y potencia</td>
+<td>Datos representados mediante <strong>atributos</strong></td>
+</tr>
+<tr>
+<td>Un estado en un momento determinado: parado o a 60 km/h</td>
+<td>Un <strong>estado</strong> determinado por los valores de sus atributos de instancia</td>
+</tr>
+<tr>
+<td>Comportamientos como arrancar, acelerar y frenar</td>
+<td>Un <strong>comportamiento</strong> implementado mediante métodos</td>
+</tr>
+</tbody>
+</table>
+<p>Observa los siguientes tres coches:</p>
+<p><img alt="Tres coches distintos con los mismos atributos y valores diferentes" src="../../img/coches.svg" /></p>
+<p>Los tres comparten la definición de los atributos (matrícula, marca, modelo, color, potencia, velocidad y estado del motor) y las operaciones disponibles. Sin embargo, sus valores pueden ser diferentes: el Ford es rojo y circula a 60 km/h, el Seat está parado y el Renault circula a 110 km/h.</p>
+<p>La estructura y el comportamiento comunes se definen en una <strong>clase</strong>. Cada coche concreto representado en el programa es un <strong>objeto</strong>.</p>
+<h2 id="13-que-es-una-clase">1.3. Qué es una clase<a class="headerlink" href="#13-que-es-una-clase" title="Permanent link">&para;</a></h2>
+<p>Una <strong>clase</strong> es una plantilla que define la <strong>estructura</strong> (atributos) y el <strong>comportamiento</strong> (métodos) de los objetos que se crean a partir de ella.</p>
+<p>En el mundo real clasificamos las entidades en <strong>categorías</strong> según sus características y comportamientos comunes. Por ejemplo, todos los coches pertenecen a la categoría <em>automóvil</em>, aunque cada uno tenga su propia matrícula, marca o color.</p>
+<p>En programación orientada a objetos, estas categorías pueden representarse mediante <strong>clases</strong>. Los objetos de una misma clase comparten la definición de sus atributos y métodos, aunque cada objeto puede tener sus propios valores en los atributos de instancia.</p>
+<p>Una clase tiene una doble naturaleza:</p>
+<table>
+<thead>
+<tr>
+<th>Como...</th>
+<th>Una clase es...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Módulo</strong></td>
+<td>Una unidad de organización del software que reúne datos y operaciones relacionados.</td>
+</tr>
+<tr>
+<td><strong>Tipo de dato</strong></td>
+<td>Un tipo de referencia que permite declarar variables y determina las operaciones disponibles según su definición.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition important">
+<p class="admonition-title">Clases y objetos</p>
+<p>El desarrollo de un programa orientado a objetos consiste en gran medida en definir clases y establecer cómo colaboran sus objetos.</p>
+</div>
+<h3 id="abstraccion-seleccionar-los-aspectos-relevantes">Abstracción: seleccionar los aspectos relevantes<a class="headerlink" href="#abstraccion-seleccionar-los-aspectos-relevantes" title="Permanent link">&para;</a></h3>
+<p>Una clase no representa todas las características y comportamientos de una entidad del mundo real, sino que constituye un <strong>modelo simplificado</strong> de esta, en el que únicamente se incluyen los aspectos relevantes para el problema que se desea resolver.</p>
+<p>Este principio de la programación orientada a objetos se denomina <strong>abstracción</strong>.</p>
+<p>Una misma entidad puede representarse mediante diferentes clases en función de las necesidades y los objetivos del sistema que se está desarrollando.</p>
+<table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Atributos relevantes</th>
+<th>Operaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Concesionario</td>
+<td>Marca, modelo, precio, stock, año de fabricación, equipamiento</td>
+<td>Consultar precio, aplicar descuento</td>
+</tr>
+<tr>
+<td>Taller mecánico</td>
+<td>Matrícula, kilometraje, historial de averías</td>
+<td>Registrar avería, actualizar kilometraje</td>
+</tr>
+<tr>
+<td>DGT</td>
+<td>Matrícula, titular, fecha de la última ITV, multas</td>
+<td>Consultar titular, registrar inspección</td>
+</tr>
+<tr>
+<td>Empresa de alquiler</td>
+<td>Matrícula, marca, modelo, precio por día, disponibilidad</td>
+<td>Consultar disponibilidad, alquilar, devolver</td>
+</tr>
+<tr>
+<td>Simulador de conducción</td>
+<td>Marca, modelo, color, potencia, velocidad</td>
+<td>Arrancar, acelerar, frenar</td>
+</tr>
+</tbody>
+</table>
+<p>En nuestro ejemplo didáctico de alquiler también modelaremos el comportamiento del vehículo durante la conducción, para practicar las operaciones que modifican el estado de un objeto.</p>
+<div class="admonition tip">
+<p class="admonition-title">La pregunta de diseño</p>
+<p>Antes de definir una clase, debemos plantearnos:</p>
+<ul>
+<li>¿Qué información necesitamos representar?</li>
+<li>¿Qué operaciones necesitamos realizar?</li>
+<li>¿Qué características y comportamientos podemos omitir porque no son relevantes para nuestro sistema?</li>
+</ul>
+<p>Las respuestas nos ayudarán a determinar los atributos y métodos que debe incluir la clase.</p>
+</div>
+<h2 id="14-componentes-de-una-clase">1.4. Componentes de una clase<a class="headerlink" href="#14-componentes-de-una-clase" title="Permanent link">&para;</a></h2>
+<p>Una clase define la <strong>estructura</strong> y el <strong>comportamiento</strong> de los objetos que se crean a partir de ella. Para ello, dispone de dos tipos principales de miembros:</p>
+<ul>
+<li><strong>Atributos</strong>: definen la estructura de los objetos y representan la información asociada a ellos.</li>
+<li><strong>Métodos</strong>: definen su comportamiento mediante las operaciones que pueden realizar.</li>
+</ul>
+<p>Además, una clase puede definir <strong>constructores</strong>, cuya finalidad es inicializar los objetos en el momento de su creación.</p>
+<h3 id="atributos">Atributos<a class="headerlink" href="#atributos" title="Permanent link">&para;</a></h3>
+<p>Los <strong>atributos</strong> representan las características y la información relevante de la entidad que queremos modelar. Definen la estructura de los objetos de una clase.</p>
+<p>Cada atributo tiene:</p>
+<ul>
+<li>Un <strong>nombre</strong>, que permite identificarlo.</li>
+<li>Un <strong>tipo de dato</strong>, que determina los valores que puede almacenar.</li>
+</ul>
+<p>Por ejemplo, la clase <code>Coche</code> puede definir los siguientes atributos:</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Tipo de dato</th>
+<th>Descripción</th>
+<th>Ejemplo de valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>matricula</code></td>
+<td><code>String</code></td>
+<td>Matrícula del vehículo</td>
+<td><code>"5671BCD"</code></td>
+</tr>
+<tr>
+<td><code>marca</code></td>
+<td><code>String</code></td>
+<td>Marca del vehículo</td>
+<td><code>"Ford"</code></td>
+</tr>
+<tr>
+<td><code>modelo</code></td>
+<td><code>String</code></td>
+<td>Modelo del vehículo</td>
+<td><code>"Focus"</code></td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td><code>String</code></td>
+<td>Color del vehículo</td>
+<td><code>"rojo"</code></td>
+</tr>
+<tr>
+<td><code>potencia</code></td>
+<td><code>int</code></td>
+<td>Potencia del motor en CV</td>
+<td><code>130</code></td>
+</tr>
+<tr>
+<td><code>velocidad</code></td>
+<td><code>int</code></td>
+<td>Velocidad actual en km/h</td>
+<td><code>60</code></td>
+</tr>
+<tr>
+<td><code>enMarcha</code></td>
+<td><code>boolean</code></td>
+<td>Indica si el motor está en marcha</td>
+<td><code>true</code></td>
+</tr>
+</tbody>
+</table>
+<p>Aunque los objetos de una misma clase comparten la estructura definida en ella, cada objeto puede almacenar valores diferentes en sus atributos de instancia.</p>
+<p>Por ejemplo, dos objetos de la clase <code>Coche</code> tendrán los atributos <code>matricula</code>, <code>marca</code> y <code>color</code>, pero los valores almacenados en ellos pueden ser diferentes.</p>
+<div class="admonition important">
+<p class="admonition-title">Estado de un objeto</p>
+<p>El conjunto de valores de los atributos de instancia de un objeto en un momento determinado constituye su <strong>estado</strong>.</p>
+<p>El estado de un objeto puede cambiar durante la ejecución del programa. Por ejemplo, cuando un coche acelera, cambia el valor de su atributo <code>velocidad</code>.</p>
+</div>
+<h3 id="metodos">Métodos<a class="headerlink" href="#metodos" title="Permanent link">&para;</a></h3>
+<p>Los <strong>métodos</strong> implementan las operaciones que pueden realizar los objetos de una clase y definen su <strong>comportamiento</strong>.</p>
+<p>Mediante los métodos podemos consultar o modificar el estado de un objeto, realizar cálculos o ejecutar otras operaciones relacionadas con sus responsabilidades.</p>
+<p>En Java, la declaración de un método incluye:</p>
+<ul>
+<li><strong>Nombre</strong>: identifica la operación que realiza.</li>
+<li><strong>Parámetros</strong>: permiten recibir los datos necesarios para realizar la operación. Un método puede tener cero, uno o varios parámetros.</li>
+<li><strong>Tipo de retorno</strong>: indica el tipo de dato del valor que devuelve el método. Si no devuelve ningún valor, se utiliza <code>void</code>.</li>
+<li><strong>Cuerpo</strong>: contiene las instrucciones que implementan la operación, en el caso de los métodos concretos.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Parámetros</th>
+<th>Tipo de retorno</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ponerEnMarcha()</code></td>
+<td>Ninguno</td>
+<td><code>void</code></td>
+<td>Arranca el motor del coche.</td>
+</tr>
+<tr>
+<td><code>acelerar(int incremento)</code></td>
+<td>Incremento de velocidad</td>
+<td><code>void</code></td>
+<td>Aumenta la velocidad del coche.</td>
+</tr>
+<tr>
+<td><code>frenar(int decremento)</code></td>
+<td>Reducción de velocidad</td>
+<td><code>void</code></td>
+<td>Disminuye la velocidad del coche.</td>
+</tr>
+<tr>
+<td><code>getVelocidad()</code></td>
+<td>Ninguno</td>
+<td><code>int</code></td>
+<td>Devuelve la velocidad actual del coche.</td>
+</tr>
+<tr>
+<td><code>pintar(String color)</code></td>
+<td>Nuevo color</td>
+<td><code>void</code></td>
+<td>Modifica el color del coche.</td>
+</tr>
+</tbody>
+</table>
+<p>Los objetos pueden interactuar entre sí mediante la <strong>invocación de métodos</strong>, solicitando a otros objetos que realicen determinadas operaciones.</p>
+<div class="admonition tip">
+<p class="admonition-title">Buenas prácticas de programación</p>
+<p>En programación orientada a objetos se recomienda restringir el acceso directo a los atributos y proporcionar métodos que permitan consultar o modificar sus valores de forma controlada.</p>
+<p>Esta práctica está relacionada con el principio de <strong>encapsulación</strong>, que estudiaremos más adelante.</p>
+</div>
+<h3 id="tipos-de-metodos">Tipos de métodos<a class="headerlink" href="#tipos-de-metodos" title="Permanent link">&para;</a></h3>
+<p>Los métodos pueden clasificarse atendiendo a diferentes criterios, como su finalidad, su visibilidad, su pertenencia a la clase o al objeto y su relación con otros métodos.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo de método</th>
+<th>Descripción</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>De consulta (getter)</strong></td>
+<td>Permite consultar el valor de un atributo. Por convención, su nombre suele comenzar por <code>get</code> o, en determinados atributos booleanos, por <code>is</code>.</td>
+<td><code>getVelocidad()</code>, <code>getColor()</code></td>
+</tr>
+<tr>
+<td><strong>De modificación (setter)</strong></td>
+<td>Permite establecer o modificar el valor de un atributo de forma controlada. Por convención, su nombre comienza por <code>set</code>.</td>
+<td><code>setColor(String color)</code></td>
+</tr>
+<tr>
+<td><strong>De comportamiento</strong></td>
+<td>Implementa una operación propia del objeto, que puede consultar o modificar su estado.</td>
+<td><code>ponerEnMarcha()</code>, <code>acelerar(...)</code>, <code>frenar(...)</code>, <code>pintar(...)</code></td>
+</tr>
+<tr>
+<td><strong>Auxiliar</strong></td>
+<td>Implementa una operación de apoyo que puede ser utilizada por otros métodos. Habitualmente se declara privado.</td>
+<td><code>validarVelocidad(...)</code> (ejemplo ilustrativo)</td>
+</tr>
+<tr>
+<td><strong>De clase (static)</strong></td>
+<td>Pertenece a la clase y puede invocarse sin necesidad de crear un objeto.</td>
+<td><code>getTotalCoches()</code></td>
+</tr>
+<tr>
+<td><strong>Redefinido o sobrescrito</strong></td>
+<td>Proporciona una nueva implementación de un método heredado de otra clase.</td>
+<td><code>toString()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Estas categorías <strong>no son excluyentes</strong>, ya que un mismo método puede pertenecer simultáneamente a varias de ellas. Por ejemplo, un método auxiliar también puede ser un método de clase (<code>static</code>).</p>
+<div class="admonition note">
+<p class="admonition-title">Getters y setters</p>
+<p>No todos los atributos tienen que disponer necesariamente de un getter y un setter. La decisión dependerá de las necesidades del sistema y de las operaciones que queramos permitir sobre los objetos.</p>
+</div>
+<h3 id="constructores">Constructores<a class="headerlink" href="#constructores" title="Permanent link">&para;</a></h3>
+<p>Un <strong>constructor</strong> es un elemento especial de una clase cuya finalidad es inicializar los objetos durante su creación.</p>
+<p>Los constructores permiten establecer el estado inicial de un objeto, asignando valores a sus atributos y realizando las operaciones de inicialización necesarias.</p>
+<p>En Java, los constructores presentan las siguientes características:</p>
+<ul>
+<li>Tienen el mismo nombre que la clase.</li>
+<li>No tienen tipo de retorno, ni siquiera <code>void</code>.</li>
+<li>Se invocan habitualmente mediante el operador <code>new</code> al crear un objeto.</li>
+<li>Pueden recibir parámetros para inicializar los atributos.</li>
+<li>Una misma clase puede disponer de varios constructores con diferentes listas de parámetros.</li>
+</ul>
+<p>Por ejemplo, un constructor de la clase <code>Coche</code> podría recibir la matrícula, la marca, el modelo y el color del vehículo para establecer sus valores iniciales.</p>
+<div class="admonition warning">
+<p class="admonition-title">Un constructor no es un método</p>
+<p>Aunque su sintaxis es similar a la de los métodos, en Java los constructores no son métodos. Su finalidad es inicializar los objetos durante su creación, mientras que los métodos implementan las operaciones definidas en la clase.</p>
+</div>
+<p>En el siguiente apartado veremos cómo declarar e implementar estos elementos en una clase Java.</p>
+<h2 id="15-la-clase-coche-en-java">1.5. La clase <code>Coche</code> en Java<a class="headerlink" href="#15-la-clase-coche-en-java" title="Permanent link">&para;</a></h2>
+<p>En Java, una clase permite definir un nuevo tipo de dato que reúne los atributos y métodos necesarios para representar una entidad. También puede incluir constructores para inicializar los objetos que se crean a partir de ella.</p>
+<h3 id="estructura-de-una-clase-en-java">Estructura de una clase en Java<a class="headerlink" href="#estructura-de-una-clase-en-java" title="Permanent link">&para;</a></h3>
+<h4 id="declaracion-de-una-clase">Declaración de una clase<a class="headerlink" href="#declaracion-de-una-clase" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Coche</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Atributos</span>
+<span class="w">    </span><span class="c1">// Constructores</span>
+<span class="w">    </span><span class="c1">// Métodos</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>La palabra reservada <code>class</code> permite declarar una clase. Las llaves delimitan su cuerpo. El orden mostrado es una convención de organización del código, no una exigencia del lenguaje.</p>
+<p>Una clase pública de nivel superior debe declararse en un fichero cuyo nombre coincida exactamente con el de la clase: <code>Coche.java</code>.</p>
+<h4 id="convenciones-de-nomenclatura">Convenciones de nomenclatura<a class="headerlink" href="#convenciones-de-nomenclatura" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Convención</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clases</td>
+<td>PascalCase</td>
+<td><code>Coche</code>, <code>EmpresaAlquiler</code></td>
+</tr>
+<tr>
+<td>Atributos, métodos, parámetros y variables</td>
+<td>camelCase</td>
+<td><code>enMarcha</code>, <code>getVelocidad</code></td>
+</tr>
+<tr>
+<td>Constantes</td>
+<td>UPPER_SNAKE_CASE</td>
+<td><code>NUMERO_RUEDAS</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="atributos-en-java">Atributos en Java<a class="headerlink" href="#atributos-en-java" title="Permanent link">&para;</a></h3>
+<h4 id="declaracion-de-atributos">Declaración de atributos<a class="headerlink" href="#declaracion-de-atributos" title="Permanent link">&para;</a></h4>
+<p>Los atributos se declaran dentro de la clase, fuera de los métodos y constructores.</p>
+<div class="highlight"><pre><span></span><code>[modificadores] tipo nombre [= valorInicial];
+</code></pre></div>
+<p>Los elementos entre corchetes son opcionales.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">marca</span><span class="p">;</span>
+<span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">velocidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="kd">private</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">enMarcha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+</code></pre></div>
+<p>Cada atributo tiene un tipo y un nombre. Opcionalmente puede incluir modificadores y un valor inicial.</p>
+<h4 id="modificadores-de-acceso">Modificadores de acceso<a class="headerlink" href="#modificadores-de-acceso" title="Permanent link">&para;</a></h4>
+<p>Los niveles de acceso determinan desde qué partes del programa se puede acceder a los miembros de una clase:</p>
+<ul>
+<li><strong><code>public</code> (público):</strong> permite el acceso desde cualquier clase, siempre que la clase que contiene el miembro sea accesible.</li>
+<li><strong><code>private</code> (privado):</strong> restringe el acceso al ámbito de la propia clase.</li>
+<li><strong><code>protected</code> (protegido):</strong> permite el acceso desde clases del mismo paquete y desde subclases de otros paquetes, con determinadas restricciones.</li>
+<li><strong>Acceso de paquete (package-private):</strong> permite el acceso desde clases del mismo paquete. Se aplica cuando no se especifica un modificador de acceso.</li>
+</ul>
+<p>Por el momento, declararemos los atributos como <code>private</code> y los métodos destinados a interactuar con los objetos como <code>public</code>. Estudiaremos estos niveles con mayor profundidad en el capítulo de encapsulación.</p>
+<h4 id="valores-por-defecto">Valores por defecto<a class="headerlink" href="#valores-por-defecto" title="Permanent link">&para;</a></h4>
+<p>Java asigna automáticamente valores iniciales a los atributos antes de ejecutar sus inicializadores explícitos y constructores.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Valor por defecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td><code>'\u0000'</code></td>
+</tr>
+<tr>
+<td><code>byte</code>, <code>short</code>, <code>int</code>, <code>long</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>float</code>, <code>double</code></td>
+<td><code>0.0</code></td>
+</tr>
+<tr>
+<td>Tipos de referencia (<code>String</code>, arrays, etc.)</td>
+<td><code>null</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Variables locales</p>
+<p>Las variables locales no reciben automáticamente un valor por defecto. Deben estar inicializadas antes de utilizarse.</p>
+</div>
+<h4 id="el-modificador-final">El modificador <code>final</code><a class="headerlink" href="#el-modificador-final" title="Permanent link">&para;</a></h4>
+<p>Un atributo declarado como <code>final</code> no puede reasignarse después de su inicialización.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">matricula</span><span class="p">;</span>
+</code></pre></div>
+<p>Cada coche puede tener una matrícula diferente. En nuestro modelo, la matrícula se asignará en el constructor y no podrá reasignarse posteriormente.</p>
+<div class="admonition note">
+<p class="admonition-title">Referencias final</p>
+<p>Si una variable <code>final</code> contiene una referencia, no puede reasignarse a otro objeto, pero el objeto referenciado podría ser modificable.</p>
+</div>
+<h3 id="metodos-en-java">Métodos en Java<a class="headerlink" href="#metodos-en-java" title="Permanent link">&para;</a></h3>
+<h4 id="declaracion-de-metodos">Declaración de métodos<a class="headerlink" href="#declaracion-de-metodos" title="Permanent link">&para;</a></h4>
+<p>Los métodos implementan las operaciones de una clase. La sintaxis básica de un método concreto es:</p>
+<div class="highlight"><pre><span></span><code>[modificadores] tipoRetorno nombreMetodo(parámetros) {
+    instrucciones
+}
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modificadores</td>
+<td>Determinan características como la visibilidad.</td>
+</tr>
+<tr>
+<td>Tipo de retorno</td>
+<td>Indica el tipo del valor devuelto o <code>void</code>.</td>
+</tr>
+<tr>
+<td>Nombre</td>
+<td>Identifica la operación.</td>
+</tr>
+<tr>
+<td>Parámetros</td>
+<td>Permiten recibir información.</td>
+</tr>
+<tr>
+<td>Cuerpo</td>
+<td>Contiene las instrucciones de la operación.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="parametros-y-argumentos">Parámetros y argumentos<a class="headerlink" href="#parametros-y-argumentos" title="Permanent link">&para;</a></h4>
+<p>Un <strong>parámetro</strong> es una variable declarada en la definición de un método. Un <strong>argumento</strong> es el valor o expresión proporcionado al invocarlo.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">acelerar</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">incremento</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">enMarcha</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">incremento</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">incremento</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">MAX_VALUE</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">velocidad</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">velocidad</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">incremento</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>incremento</code> es un parámetro de tipo <code>int</code>. Si disponemos de un objeto referenciado por la variable <code>coche</code>, podemos invocar el método así:</p>
+<div class="highlight"><pre><span></span><code><span class="n">coche</span><span class="p">.</span><span class="na">acelerar</span><span class="p">(</span><span class="mi">20</span><span class="p">);</span>
+</code></pre></div>
+<p>El valor <code>20</code> es el argumento. En el siguiente capítulo estudiaremos cómo crear objetos e invocar sus métodos.</p>
+<h4 id="metodos-que-no-devuelven-un-valor">Métodos que no devuelven un valor<a class="headerlink" href="#metodos-que-no-devuelven-un-valor" title="Permanent link">&para;</a></h4>
+<p>Se utiliza <code>void</code> cuando un método no devuelve ningún valor.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">ponerEnMarcha</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">enMarcha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Este método modifica el estado del objeto sin devolver un resultado.</p>
+<h4 id="metodos-que-devuelven-un-valor">Métodos que devuelven un valor<a class="headerlink" href="#metodos-que-devuelven-un-valor" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">getVelocidad</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">velocidad</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>El tipo de retorno es <code>int</code>. La instrucción <code>return</code> devuelve el valor de <code>velocidad</code>. Un método con un tipo de retorno distinto de <code>void</code> debe devolver un valor compatible en todos los caminos que finalicen normalmente.</p>
+<h4 id="metodos-de-consulta-y-modificacion-getters-y-setters">Métodos de consulta y modificación (getters y setters)<a class="headerlink" href="#metodos-de-consulta-y-modificacion-getters-y-setters" title="Permanent link">&para;</a></h4>
+<p>Los getters permiten consultar valores y los setters permiten establecerlos de forma controlada.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getColor</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">color</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setColor</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">color</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">color</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>La referencia <code>this</code> se explica en el siguiente apartado. Para los atributos booleanos es habitual utilizar nombres como <code>isEnMarcha()</code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Encapsulación</p>
+<p>No todos los atributos necesitan un getter y un setter. Por ejemplo, en nuestro modelo no proporcionaremos un setter para la matrícula. Tampoco permitiremos modificar directamente la velocidad mediante un setter: utilizaremos las operaciones <code>acelerar()</code> y <code>frenar()</code>.</p>
+</div>
+<h3 id="constructores_1">Constructores<a class="headerlink" href="#constructores_1" title="Permanent link">&para;</a></h3>
+<h4 id="declaracion-de-un-constructor">Declaración de un constructor<a class="headerlink" href="#declaracion-de-un-constructor" title="Permanent link">&para;</a></h4>
+<p>Un constructor inicializa un objeto durante su creación. Tiene el mismo nombre que la clase y no declara tipo de retorno, ni siquiera <code>void</code>.</p>
+<div class="highlight"><pre><span></span><code>[modificadorAcceso] NombreClase(parámetros) {
+    instrucciones de inicialización
+}
+</code></pre></div>
+<h4 id="inicializacion-de-los-atributos">Inicialización de los atributos<a class="headerlink" href="#inicializacion-de-los-atributos" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="nf">Coche</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">matricula</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">marca</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">modelo</span><span class="p">,</span>
+<span class="w">             </span><span class="n">String</span><span class="w"> </span><span class="n">color</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">potencia</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">matricula</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">matricula</span><span class="p">;</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">marca</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">marca</span><span class="p">;</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">modelo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelo</span><span class="p">;</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">color</span><span class="p">;</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">potencia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">potencia</span><span class="p">;</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">velocidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">enMarcha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>El constructor recibe los datos identificativos del vehículo y establece su estado inicial: parado y con el motor apagado.</p>
+<h4 id="la-referencia-this">La referencia <code>this</code><a class="headerlink" href="#la-referencia-this" title="Permanent link">&para;</a></h4>
+<p><code>this</code> representa una referencia al objeto actual. Puede utilizarse en constructores y métodos de instancia.</p>
+<p>En <code>this.marca = marca;</code>, <code>this.marca</code> identifica el atributo del objeto y <code>marca</code> identifica el parámetro. Sin <code>this</code>, la instrucción <code>marca = marca;</code> asignaría el parámetro a sí mismo.</p>
+<p>Cuando no existe ambigüedad, no es obligatorio utilizar <code>this</code>.</p>
+<h4 id="constructor-por-defecto">Constructor por defecto<a class="headerlink" href="#constructor-por-defecto" title="Permanent link">&para;</a></h4>
+<p>Si no se declara ningún constructor, Java proporciona automáticamente un constructor sin parámetros, denominado <strong>constructor por defecto</strong>.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Ejemplo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">numero</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Si declaramos al menos un constructor, Java deja de proporcionar ese constructor automáticamente.</p>
+<h4 id="constructor-sin-parametros-y-constructor-parametrizado">Constructor sin parámetros y constructor parametrizado<a class="headerlink" href="#constructor-sin-parametros-y-constructor-parametrizado" title="Permanent link">&para;</a></h4>
+<p>Un constructor sin parámetros también puede declararse explícitamente. Un constructor parametrizado recibe datos para inicializar el objeto.</p>
+<div class="admonition important">
+<p class="admonition-title">No son conceptos equivalentes</p>
+<p>Un constructor sin parámetros escrito por el programador no es el constructor por defecto generado por Java. En nuestra clase <code>Coche</code> exigiremos una matrícula al crear el objeto, por lo que no proporcionaremos un constructor sin parámetros.</p>
+</div>
+<h3 id="firma-y-sobrecarga">Firma y sobrecarga<a class="headerlink" href="#firma-y-sobrecarga" title="Permanent link">&para;</a></h3>
+<h4 id="firma-de-un-metodo">Firma de un método<a class="headerlink" href="#firma-de-un-metodo" title="Permanent link">&para;</a></h4>
+<p>La firma de un método permite distinguirlo de otros métodos. En los métodos que estudiaremos en este capítulo está determinada por su nombre y la lista ordenada de tipos de sus parámetros.</p>
+<table>
+<thead>
+<tr>
+<th>Declaración</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public void acelerar(int incremento)</code></td>
+<td><code>acelerar(int)</code></td>
+</tr>
+<tr>
+<td><code>public void frenar(int decremento)</code></td>
+<td><code>frenar(int)</code></td>
+</tr>
+<tr>
+<td><code>public void frenar()</code></td>
+<td><code>frenar()</code></td>
+</tr>
+<tr>
+<td><code>public int getVelocidad()</code></td>
+<td><code>getVelocidad()</code></td>
+</tr>
+</tbody>
+</table>
+<p>El tipo de retorno, los nombres de los parámetros y los modificadores no forman parte de la firma.</p>
+<h4 id="firma-de-un-constructor">Firma de un constructor<a class="headerlink" href="#firma-de-un-constructor" title="Permanent link">&para;</a></h4>
+<p>De forma análoga, distinguimos los constructores de una clase por el número, tipo y orden de sus parámetros.</p>
+<table>
+<thead>
+<tr>
+<th>Declaración</th>
+<th>Firma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public Coche(String matricula, String marca, String modelo, String color, int potencia)</code></td>
+<td><code>Coche(String, String, String, String, int)</code></td>
+</tr>
+<tr>
+<td><code>public Coche(String matricula, String marca, String modelo, int potencia)</code></td>
+<td><code>Coche(String, String, String, int)</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="sobrecarga-de-metodos">Sobrecarga de métodos<a class="headerlink" href="#sobrecarga-de-metodos" title="Permanent link">&para;</a></h4>
+<p>La <strong>sobrecarga</strong> permite declarar varios métodos con el mismo nombre y diferentes firmas.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">frenar</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">decremento</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">decremento</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">velocidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">velocidad</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">decremento</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">frenar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">velocidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>El primer método reduce la velocidad en la cantidad indicada. El segundo detiene el vehículo. El compilador selecciona el método aplicable según los argumentos de la invocación.</p>
+<div class="admonition warning">
+<p class="admonition-title">Tipo de retorno</p>
+<p>No podemos sobrecargar un método cambiando únicamente su tipo de retorno o los nombres de sus parámetros.</p>
+</div>
+<h4 id="sobrecarga-de-constructores">Sobrecarga de constructores<a class="headerlink" href="#sobrecarga-de-constructores" title="Permanent link">&para;</a></h4>
+<p>Una clase puede disponer de varios constructores con diferentes firmas. Por ejemplo, podemos permitir que el color se indique explícitamente o utilizar un color predeterminado.</p>
+<h4 id="invocacion-de-constructores-mediante-this">Invocación de constructores mediante <code>this()</code><a class="headerlink" href="#invocacion-de-constructores-mediante-this" title="Permanent link">&para;</a></h4>
+<p>Un constructor puede invocar a otro constructor de la misma clase mediante <code>this(...)</code>, evitando duplicar instrucciones de inicialización.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="nf">Coche</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">matricula</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">marca</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">modelo</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">potencia</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">this</span><span class="p">(</span><span class="n">matricula</span><span class="p">,</span><span class="w"> </span><span class="n">marca</span><span class="p">,</span><span class="w"> </span><span class="n">modelo</span><span class="p">,</span><span class="w"> </span><span class="s">"blanco"</span><span class="p">,</span><span class="w"> </span><span class="n">potencia</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>En Java 21, esta invocación debe ser la primera instrucción del constructor. No debe confundirse <code>this(...)</code>, que invoca otro constructor, con <code>this.atributo</code>, que accede a un miembro del objeto actual.</p>
+<h3 id="miembros-de-instancia-y-miembros-de-clase">Miembros de instancia y miembros de clase<a class="headerlink" href="#miembros-de-instancia-y-miembros-de-clase" title="Permanent link">&para;</a></h3>
+<h4 id="el-modificador-static">El modificador <code>static</code><a class="headerlink" href="#el-modificador-static" title="Permanent link">&para;</a></h4>
+<p><code>static</code> indica que un miembro pertenece a la clase en lugar de estar asociado a un objeto concreto.</p>
+<h4 id="atributos-de-instancia-y-atributos-de-clase">Atributos de instancia y atributos de clase<a class="headerlink" href="#atributos-de-instancia-y-atributos-de-clase" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">velocidad</span><span class="p">;</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">totalCoches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</code></pre></div>
+<p>Cada coche tiene su propia velocidad. En cambio, existe un único contador <code>totalCoches</code> asociado a la clase. Lo incrementaremos en el constructor principal para contabilizar los coches creados, incluso cuando se utilice el constructor que delega mediante <code>this(...)</code>.</p>
+<h4 id="metodos-de-instancia-y-metodos-de-clase">Métodos de instancia y métodos de clase<a class="headerlink" href="#metodos-de-instancia-y-metodos-de-clase" title="Permanent link">&para;</a></h4>
+<p>Los métodos de instancia operan sobre un objeto concreto. Los métodos estáticos pueden invocarse sin crear un objeto.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">getTotalCoches</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">totalCoches</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>La invocación recomendada es <code>Coche.getTotalCoches()</code>.</p>
+<h4 id="constantes-de-clase-static-final">Constantes de clase (<code>static final</code>)<a class="headerlink" href="#constantes-de-clase-static-final" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">NUMERO_RUEDAS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+</code></pre></div>
+<p><code>static</code> indica que el atributo pertenece a la clase y <code>final</code> impide su reasignación. En este modelo simplificado todos los coches tienen cuatro ruedas.</p>
+<h4 id="diferencias-entre-miembros-de-instancia-y-de-clase">Diferencias entre miembros de instancia y de clase<a class="headerlink" href="#diferencias-entre-miembros-de-instancia-y-de-clase" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Declaración</th>
+<th>Pertenece a</th>
+<th>¿Puede reasignarse tras inicializarse?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>private int velocidad;</code></td>
+<td>Objeto</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>private final String matricula;</code></td>
+<td>Objeto</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>private static int totalCoches;</code></td>
+<td>Clase</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>private static final int NUMERO_RUEDAS = 4;</code></td>
+<td>Clase</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<h4 id="restricciones-de-los-metodos-estaticos">Restricciones de los métodos estáticos<a class="headerlink" href="#restricciones-de-los-metodos-estaticos" title="Permanent link">&para;</a></h4>
+<p>Un método estático no dispone de <code>this</code> ni puede acceder directamente a miembros de instancia sin una referencia a un objeto. Sí puede acceder a miembros estáticos y utilizar miembros de instancia mediante una referencia, respetando las reglas de acceso.</p>
+<h3 id="representacion-textual-de-un-objeto">Representación textual de un objeto<a class="headerlink" href="#representacion-textual-de-un-objeto" title="Permanent link">&para;</a></h3>
+<h4 id="el-metodo-tostring">El método <code>toString()</code><a class="headerlink" href="#el-metodo-tostring" title="Permanent link">&para;</a></h4>
+<p>Todas las clases Java heredan directa o indirectamente de <code>Object</code> el método <code>toString()</code>, que devuelve una representación textual del objeto. Podemos proporcionar una implementación adaptada a nuestra clase.</p>
+<h4 id="la-anotacion-override">La anotación <code>@Override</code><a class="headerlink" href="#la-anotacion-override" title="Permanent link">&para;</a></h4>
+<p>La anotación <code>@Override</code> indica que un método sobrescribe un método heredado y permite al compilador comprobar que la sobrescritura es válida. Estudiaremos este mecanismo en el capítulo de herencia.</p>
+<h3 id="representacion-de-una-clase-mediante-uml">Representación de una clase mediante UML<a class="headerlink" href="#representacion-de-una-clase-mediante-uml" title="Permanent link">&para;</a></h3>
+<h4 id="estructura-del-diagrama-de-clases">Estructura del diagrama de clases<a class="headerlink" href="#estructura-del-diagrama-de-clases" title="Permanent link">&para;</a></h4>
+<p>UML (Unified Modeling Language) permite representar gráficamente el diseño de una clase. El rectángulo de una clase suele dividirse en tres compartimentos: nombre, atributos y operaciones.</p>
+<h4 id="representacion-de-atributos-y-metodos">Representación de atributos y métodos<a class="headerlink" href="#representacion-de-atributos-y-metodos" title="Permanent link">&para;</a></h4>
+<p>Los atributos se representan habitualmente como <code>nombre: Tipo</code> y las operaciones como <code>nombre(parámetros): TipoRetorno</code>.</p>
+<h4 id="representacion-de-la-visibilidad">Representación de la visibilidad<a class="headerlink" href="#representacion-de-la-visibilidad" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Visibilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td>Pública</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Privada</td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td>Protegida</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>De paquete</td>
+</tr>
+</tbody>
+</table>
+<h4 id="representacion-de-miembros-estaticos">Representación de miembros estáticos<a class="headerlink" href="#representacion-de-miembros-estaticos" title="Permanent link">&para;</a></h4>
+<p>En UML los miembros estáticos se representan subrayados. Mermaid utiliza el sufijo <code>$</code> para identificarlos.</p>
+<h4 id="diagrama-uml-de-la-clase-coche">Diagrama UML de la clase <code>Coche</code><a class="headerlink" href="#diagrama-uml-de-la-clase-coche" title="Permanent link">&para;</a></h4>
+<p>El siguiente diagrama simplificado representa el diseño de la clase que implementaremos a continuación. Se omiten algunos getters para facilitar su lectura.</p>
+<pre class="mermaid"><code>classDiagram
+    class Coche {
+        -String matricula
+        -String marca
+        -String modelo
+        -String color
+        -int potencia
+        -int velocidad
+        -boolean enMarcha
+        -int totalCoches$
+        -int NUMERO_RUEDAS$
+        +Coche(String matricula, String marca, String modelo, String color, int potencia)
+        +Coche(String matricula, String marca, String modelo, int potencia)
+        +ponerEnMarcha() void
+        +parar() void
+        +acelerar(int incremento) void
+        +frenar(int decremento) void
+        +frenar() void
+        +pintar(String color) void
+        +setColor(String color) void
+        +getVelocidad() int
+        +isEnMarcha() boolean
+        +getTotalCoches() int$
+        +getNumeroRuedas() int$
+        +toString() String
+    }</code></pre>
+<h3 id="implementacion-completa-de-la-clase-coche">Implementación completa de la clase <code>Coche</code><a class="headerlink" href="#implementacion-completa-de-la-clase-coche" title="Permanent link">&para;</a></h3>
+<h4 id="codigo-fuente-completo">Código fuente completo<a class="headerlink" href="#codigo-fuente-completo" title="Permanent link">&para;</a></h4>
+<p><a class="md-button md-button--primary" download="Coche.java" href="../../descargas/Coche.java"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"/></svg></span> Descargar Coche.java</a></p>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Coche.java</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">  1</span>
+<span class="normal">  2</span>
+<span class="normal">  3</span>
+<span class="normal">  4</span>
+<span class="normal">  5</span>
+<span class="normal">  6</span>
+<span class="normal">  7</span>
+<span class="normal">  8</span>
+<span class="normal">  9</span>
+<span class="normal"> 10</span>
+<span class="normal"> 11</span>
+<span class="normal"> 12</span>
+<span class="normal"> 13</span>
+<span class="normal"> 14</span>
+<span class="normal"> 15</span>
+<span class="normal"> 16</span>
+<span class="normal"> 17</span>
+<span class="normal"> 18</span>
+<span class="normal"> 19</span>
+<span class="normal"> 20</span>
+<span class="normal"> 21</span>
+<span class="normal"> 22</span>
+<span class="normal"> 23</span>
+<span class="normal"> 24</span>
+<span class="normal"> 25</span>
+<span class="normal"> 26</span>
+<span class="normal"> 27</span>
+<span class="normal"> 28</span>
+<span class="normal"> 29</span>
+<span class="normal"> 30</span>
+<span class="normal"> 31</span>
+<span class="normal"> 32</span>
+<span class="normal"> 33</span>
+<span class="normal"> 34</span>
+<span class="normal"> 35</span>
+<span class="normal"> 36</span>
+<span class="normal"> 37</span>
+<span class="normal"> 38</span>
+<span class="normal"> 39</span>
+<span class="normal"> 40</span>
+<span class="normal"> 41</span>
+<span class="normal"> 42</span>
+<span class="normal"> 43</span>
+<span class="normal"> 44</span>
+<span class="normal"> 45</span>
+<span class="normal"> 46</span>
+<span class="normal"> 47</span>
+<span class="normal"> 48</span>
+<span class="normal"> 49</span>
+<span class="normal"> 50</span>
+<span class="normal"> 51</span>
+<span class="normal"> 52</span>
+<span class="normal"> 53</span>
+<span class="normal"> 54</span>
+<span class="normal"> 55</span>
+<span class="normal"> 56</span>
+<span class="normal"> 57</span>
+<span class="normal"> 58</span>
+<span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Coche</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="c1">// Constantes y atributos de clase</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">NUMERO_RUEDAS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">totalCoches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// Atributos de instancia</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">matricula</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">marca</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">modelo</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">color</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">potencia</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">velocidad</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">enMarcha</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// Constructores</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Coche</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">matricula</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">marca</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">modelo</span><span class="p">,</span>
+<span class="w">                 </span><span class="n">String</span><span class="w"> </span><span class="n">color</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">potencia</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">matricula</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">matricula</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">marca</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">marca</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">modelo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelo</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">color</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">potencia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">potencia</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">velocidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">enMarcha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">        </span><span class="n">totalCoches</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Coche</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">matricula</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">marca</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">modelo</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">potencia</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">(</span><span class="n">matricula</span><span class="p">,</span><span class="w"> </span><span class="n">marca</span><span class="p">,</span><span class="w"> </span><span class="n">modelo</span><span class="p">,</span><span class="w"> </span><span class="s">"blanco"</span><span class="p">,</span><span class="w"> </span><span class="n">potencia</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Métodos de comportamiento</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">ponerEnMarcha</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">enMarcha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">parar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">velocidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="n">enMarcha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">acelerar</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">incremento</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Evitamos incrementos negativos y desbordamientos de int.</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">enMarcha</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">incremento</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">incremento</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">MAX_VALUE</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">velocidad</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">velocidad</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">incremento</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">frenar</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">decremento</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">decremento</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">velocidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">velocidad</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">decremento</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">frenar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">velocidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">pintar</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">color</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">setColor</span><span class="p">(</span><span class="n">color</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Getters y setters</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getMatricula</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">matricula</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getMarca</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">marca</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getModelo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">modelo</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getColor</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">color</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setColor</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">color</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">color</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">getPotencia</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">potencia</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">getVelocidad</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">velocidad</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">isEnMarcha</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">enMarcha</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Métodos de clase</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">getTotalCoches</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">totalCoches</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">getNumeroRuedas</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">NUMERO_RUEDAS</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Representación textual</span>
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">toString</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"Coche{"</span><span class="w"> </span><span class="o">+</span>
+<span class="w">                </span><span class="s">"matricula="</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">matricula</span><span class="w"> </span><span class="o">+</span>
+<span class="w">                </span><span class="s">", marca="</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">marca</span><span class="w"> </span><span class="o">+</span>
+<span class="w">                </span><span class="s">", modelo="</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">modelo</span><span class="w"> </span><span class="o">+</span>
+<span class="w">                </span><span class="s">", color="</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">+</span>
+<span class="w">                </span><span class="s">", potencia="</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">potencia</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" CV"</span><span class="w"> </span><span class="o">+</span>
+<span class="w">                </span><span class="s">", velocidad="</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">velocidad</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" km/h"</span><span class="w"> </span><span class="o">+</span>
+<span class="w">                </span><span class="s">", enMarcha="</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">enMarcha</span><span class="w"> </span><span class="o">+</span>
+<span class="w">                </span><span class="s">"}"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<h4 id="identificacion-de-los-componentes-de-la-clase">Identificación de los componentes de la clase<a class="headerlink" href="#identificacion-de-los-componentes-de-la-clase" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atributo de instancia</td>
+<td><code>velocidad</code></td>
+</tr>
+<tr>
+<td>Atributo de instancia no reasignable</td>
+<td><code>matricula</code></td>
+</tr>
+<tr>
+<td>Atributo de clase</td>
+<td><code>totalCoches</code></td>
+</tr>
+<tr>
+<td>Constante de clase</td>
+<td><code>NUMERO_RUEDAS</code></td>
+</tr>
+<tr>
+<td>Constructores sobrecargados</td>
+<td><code>Coche(...)</code></td>
+</tr>
+<tr>
+<td>Getter</td>
+<td><code>getVelocidad()</code></td>
+</tr>
+<tr>
+<td>Setter</td>
+<td><code>setColor(...)</code></td>
+</tr>
+<tr>
+<td>Método de comportamiento</td>
+<td><code>acelerar(...)</code></td>
+</tr>
+<tr>
+<td>Métodos sobrecargados</td>
+<td><code>frenar()</code> y <code>frenar(int)</code></td>
+</tr>
+<tr>
+<td>Método de clase</td>
+<td><code>getTotalCoches()</code></td>
+</tr>
+<tr>
+<td>Método sobrescrito</td>
+<td><code>toString()</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="buenas-practicas-de-programacion">Buenas prácticas de programación<a class="headerlink" href="#buenas-practicas-de-programacion" title="Permanent link">&para;</a></h4>
+<div class="admonition tip">
+<p class="admonition-title">Mantener un estado coherente</p>
+<p>Los métodos deben respetar las reglas del modelo. En nuestro ejemplo, un coche no acelera con el motor apagado, su velocidad no puede ser negativa y su matrícula no puede reasignarse.</p>
+<p>Este es un modelo didáctico simplificado: todavía no valida todos los datos del constructor ni comunica mediante excepciones las operaciones rechazadas. Estos mecanismos se estudiarán posteriormente.</p>
+</div>
+<p>En el siguiente capítulo aprenderemos a crear objetos a partir de una clase, almacenar sus referencias en variables e interactuar con ellos mediante la invocación de métodos.</p>
+<h2 id="resumen-del-capitulo">Resumen del capítulo<a class="headerlink" href="#resumen-del-capitulo" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Una clase define la estructura y el comportamiento de sus objetos. Es una unidad de organización del software y un tipo de dato.</li>
+<li>La abstracción selecciona las características y operaciones relevantes para el problema.</li>
+<li>Los atributos de instancia representan información; sus valores determinan el estado del objeto.</li>
+<li>Los métodos implementan operaciones. Los constructores inicializan objetos y no son métodos.</li>
+<li>La firma permite distinguir métodos y constructores; la sobrecarga permite declarar distintas versiones con diferentes listas de tipos de parámetros.</li>
+<li><code>this</code> hace referencia al objeto actual y <code>this(...)</code> permite invocar otro constructor de la misma clase.</li>
+<li><code>static</code> identifica miembros de clase; <code>final</code> impide reasignar una variable después de su inicialización.</li>
+</ul>
+<h2 id="actividades">Actividades<a class="headerlink" href="#actividades" title="Permanent link">&para;</a></h2>
+<p><strong>Actividad 1.</strong> Para un sistema de gestión de un taller, diseña la clase <code>Moto</code>. Propón al menos cinco atributos, un constructor y cuatro métodos. Indica la finalidad de cada método.</p>
+<details class="success">
+<summary>Solución orientativa</summary>
+<ul>
+<li>Atributos: <code>matricula</code>, <code>marca</code>, <code>modelo</code>, <code>cilindrada</code>, <code>kilometraje</code>.</li>
+<li>Constructor: <code>Moto(...)</code>.</li>
+<li>Métodos de consulta: <code>getKilometraje()</code>, <code>getMarca()</code>.</li>
+<li>Métodos de comportamiento: <code>registrarRecorrido(int km)</code>, <code>cambiarAceite()</code>.</li>
+</ul>
+<p>Otras propuestas son válidas si seleccionan información y operaciones relevantes para el taller. Para registrar un cambio de aceite de forma persistente, podría añadirse un atributo como <code>kilometrajeUltimoCambioAceite</code>.</p>
+</details>
+<p><strong>Actividad 2.</strong> Compara el modelo de un coche en una aseguradora y en una empresa de alquiler. Identifica dos atributos comunes y dos específicos de cada sistema.</p>
+<details class="success">
+<summary>Solución orientativa</summary>
+<ul>
+<li>Comunes: <code>matricula</code>, <code>marca</code> (también podría incluirse <code>modelo</code>).</li>
+<li>Aseguradora: <code>valorAsegurado</code>, <code>historialSiniestros</code>.</li>
+<li>Alquiler: <code>precioPorDia</code>, <code>disponible</code>.</li>
+</ul>
+<p>El ejemplo muestra cómo la abstracción permite construir modelos diferentes de una misma entidad.</p>
+</details>
+<p><strong>Actividad 3.</strong> Implementa la clase <code>Bicicleta</code> con los atributos <code>marca</code> y <code>marchas</code>, un constructor que reciba ambos valores y los métodos <code>getMarchas()</code> y <code>toString()</code>.</p>
+<details class="success">
+<summary>Solución</summary>
+<div class="highlight"><span class="filename">Bicicleta.java</span><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Bicicleta</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">marca</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">marchas</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Bicicleta</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">marca</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">marchas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">marca</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">marca</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">marchas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">marchas</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">getMarchas</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">marchas</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">toString</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"Bicicleta{marca="</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">marca</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">", marchas="</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">marchas</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"}"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Programación Orientada a Objetos · Entornos de Desarrollo
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.indexes", "navigation.expand", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
