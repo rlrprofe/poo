@@ -7,7 +7,7 @@ En este capítulo reunimos todo lo aprendido en un programa completo y pequeño:
 Una empresa de alquiler quiere gestionar su negocio:
 
 - De todo **vehículo** interesa su matrícula, marca, modelo, color y potencia, además de su velocidad y de si está en marcha. Debe poder ponerse en marcha, acelerar, frenar y pararse.
-- Un **coche** es un vehículo que además tiene un número de puertas. Un **camión** es un vehículo que además tiene una carga máxima y **no puede superar los 90 km/h**.
+- Un **coche** es un vehículo que además tiene un número de puertas y, en este modelo, una velocidad máxima de 220 km/h. Un **camión** es un vehículo que además tiene una carga máxima y **no puede superar los 90 km/h**.
 - Todo lo que la empresa **alquila** (vehículos y también plazas de garaje) debe poder calcular su **coste de alquiler** para un número de días. Las tarifas son: coche, 40 € al día; camión, 85 € al día más 50 € de seguro; plaza de garaje, 5 € al día.
 - La empresa dispone de una **flota** que agrupa vehículos.
 - Un **conductor** tiene DNI y nombre.
@@ -43,6 +43,7 @@ classDiagram
     }
     class Coche {
         -int numPuertas
+        +getVelocidadMaxima() int
         +costeAlquiler(int dias) double
         +toString() String
     }
@@ -87,13 +88,16 @@ classDiagram
 
 ## 7.3. Organización del proyecto
 
+![Separación entre aplicación y modelo](../img/caso-practico-arquitectura.svg)
+
 Hasta ahora hemos compilado clases sueltas en una misma carpeta. Un programa real se organiza como un **proyecto**: una carpeta con una estructura clara, donde las clases se agrupan en **paquetes**.
 
 ```text
 alquiler-vehiculos/
 ├── README.md
 ├── .gitignore
-└── src/
+├── pom.xml
+└── src/main/java/
     ├── modelo/                 ← clases que modelan los datos del negocio
     │   ├── Alquilable.java
     │   ├── Vehiculo.java
@@ -108,19 +112,22 @@ alquiler-vehiculos/
         └── Main.java
 ```
 
-Un **paquete** es una carpeta que agrupa clases relacionadas. En Java:
+Un **paquete** es un espacio de nombres que agrupa tipos relacionados. En la estructura habitual de un proyecto, su nombre se corresponde con una ruta de directorios. En Java:
 
 - Cada archivo empieza con `package nombre;`, y el archivo debe estar en la carpeta con ese mismo nombre (`modelo/Vehiculo.java` declara `package modelo;`).
-- Para usar una clase de **otro** paquete hay que importarla: `import modelo.Flota;`.
+- Para usar el nombre simple de una clase pública de otro paquete normalmente se importa (también se puede usar su nombre cualificado): `import modelo.Flota;`.
 - El **modelo** (qué datos y reglas tiene el negocio) queda separado del **programa** que lo usa (`app`). Las clases de `modelo` no saben nada de `app`, de modo que podrían reutilizarse en otra aplicación.
 - Si un miembro no lleva modificador (visibilidad de *paquete*), solo lo ven las clases del mismo paquete: es la visibilidad `~` de UML que vimos en el [capítulo 3](03-encapsulacion.md).
 
 !!! info "Los capítulos anteriores"
     En los capítulos 1 a 6 las clases estaban «sueltas» (sin `package`) para centrarnos en cada concepto. Este es el primer ejemplo con estructura de proyecto.
 
+!!! note "Proyecto Maven y Java 21"
+    El proyecto utiliza la estructura estándar de Maven y configura Java 21 en `pom.xml`. No necesita dependencias externas.
+
 ## 7.4. Código
 
-Cada pestaña muestra un archivo y, en su primera línea, la **ruta** donde se guarda dentro de `src/`. Compila y ejecuta los diez archivos juntos: puedes descargarlos todos en un proyecto listo para abrir en la sección [Descargas y ejecución](#76-descargas-y-ejecucion).
+Cada pestaña muestra un archivo y, en su primera línea, la **ruta** donde se guarda dentro de `src/main/java/`. Compila y ejecuta los diez archivos juntos: puedes descargarlos todos en un proyecto listo para abrir en la sección [Descargas y ejecución](#76-descargas-y-ejecucion).
 
 === "modelo/Alquilable.java"
 
@@ -224,7 +231,7 @@ Cada pestaña muestra un archivo y, en su primera línea, la **ruta** donde se g
             if (!enMarcha) {
                 throw new IllegalStateException("El vehículo está parado: hay que ponerlo en marcha");
             }
-            velocidad = Math.min(velocidad + incremento, getVelocidadMaxima());
+            velocidad = (int) Math.min((long) velocidad + incremento, getVelocidadMaxima());
         }
 
         /**
@@ -330,7 +337,16 @@ Cada pestaña muestra un archivo y, en su primera línea, la **ruta** donde se g
         public Coche(String matricula, String marca, String modelo, String color,
                      int potencia, int numPuertas) {
             super(matricula, marca, modelo, color, potencia);
+            if (numPuertas <= 0) {
+                throw new IllegalArgumentException("El número de puertas debe ser positivo");
+            }
             this.numPuertas = numPuertas;
+        }
+
+        /** @return velocidad máxima en km/h */
+        @Override
+        public int getVelocidadMaxima() {
+            return 220;
         }
 
         /** @return el número de puertas */
@@ -345,6 +361,9 @@ Cada pestaña muestra un archivo y, en su primera línea, la **ruta** donde se g
          */
         @Override
         public double costeAlquiler(int dias) {
+            if (dias <= 0) {
+                throw new IllegalArgumentException("Los días deben ser positivos");
+            }
             return 40.0 * dias;
         }
 
@@ -384,6 +403,9 @@ Cada pestaña muestra un archivo y, en su primera línea, la **ruta** donde se g
         public Camion(String matricula, String marca, String modelo, String color,
                       int potencia, double cargaMaxima) {
             super(matricula, marca, modelo, color, potencia);
+            if (!Double.isFinite(cargaMaxima) || cargaMaxima <= 0) {
+                throw new IllegalArgumentException("La carga máxima debe ser positiva y finita");
+            }
             this.cargaMaxima = cargaMaxima;
         }
 
@@ -409,6 +431,9 @@ Cada pestaña muestra un archivo y, en su primera línea, la **ruta** donde se g
          */
         @Override
         public double costeAlquiler(int dias) {
+            if (dias <= 0) {
+                throw new IllegalArgumentException("Los días deben ser positivos");
+            }
             return 85.0 * dias + 50.0;
         }
 
@@ -457,6 +482,9 @@ Cada pestaña muestra un archivo y, en su primera línea, la **ruta** donde se g
          */
         @Override
         public double costeAlquiler(int dias) {
+            if (dias <= 0) {
+                throw new IllegalArgumentException("Los días deben ser positivos");
+            }
             return 5.0 * dias;
         }
     }
@@ -543,6 +571,10 @@ Cada pestaña muestra un archivo y, en su primera línea, la **ruta** donde se g
          * @param vehiculo vehículo ya creado
          */
         public void incorporar(Vehiculo vehiculo) {
+            java.util.Objects.requireNonNull(vehiculo);
+            if (buscarPorMatricula(vehiculo.getMatricula()) != null) {
+                throw new IllegalArgumentException("Matrícula duplicada");
+            }
             vehiculos.add(vehiculo);
         }
 
@@ -583,6 +615,9 @@ Cada pestaña muestra un archivo y, en su primera línea, la **ruta** donde se g
          * @return coste total en euros
          */
         public double costeTotal(int dias) {
+            if (dias <= 0) {
+                throw new IllegalArgumentException("Los días deben ser positivos");
+            }
             double total = 0;
             for (Vehiculo v : vehiculos) {
                 total += v.costeAlquiler(dias);
@@ -638,8 +673,8 @@ Cada pestaña muestra un archivo y, en su primera línea, la **ruta** donde se g
             if (dias <= 0) {
                 throw new IllegalArgumentException("El alquiler debe ser de al menos un día");
             }
-            this.vehiculo = vehiculo;
-            this.conductor = conductor;
+            this.vehiculo = java.util.Objects.requireNonNull(vehiculo);
+            this.conductor = java.util.Objects.requireNonNull(conductor);
             this.dias = dias;
         }
 
@@ -708,6 +743,9 @@ Cada pestaña muestra un archivo y, en su primera línea, la **ruta** donde se g
          */
         public Extra(String descripcion, double precioDia) {
             this.descripcion = descripcion;
+            if (!Double.isFinite(precioDia) || precioDia < 0) {
+                throw new IllegalArgumentException("Precio no válido");
+            }
             this.precioDia = precioDia;
         }
 
@@ -730,6 +768,8 @@ Cada pestaña muestra un archivo y, en su primera línea, la **ruta** donde se g
     package app;
 
     import modelo.Alquiler;
+    import modelo.Alquilable;
+    import modelo.PlazaGaraje;
     import modelo.Camion;
     import modelo.Coche;
     import modelo.Conductor;
@@ -773,10 +813,10 @@ Cada pestaña muestra un archivo y, en su primera línea, la **ruta** donde se g
             System.out.println(focus);
 
             // Mensajes a los objetos: cambian su estado
-            focus.ponerEnMarcha();
-            focus.acelerar(200);
-            fh.ponerEnMarcha();
-            fh.acelerar(200);
+            for (Vehiculo v : new Vehiculo[]{focus, fh}) {
+                v.ponerEnMarcha();
+                v.acelerar(250);
+            }
 
             System.out.println();
             System.out.println("=== Velocidades ===");
@@ -805,6 +845,12 @@ Cada pestaña muestra un archivo y, en su primera línea, la **ruta** donde se g
             }
             System.out.println("Total: " + total + " EUR");
 
+            System.out.println();
+            System.out.println("=== Catálogo alquilable ===");
+            Alquilable[] catalogo = {focus, fh, new PlazaGaraje("P-12")};
+            for (Alquilable elemento : catalogo) {
+                System.out.printf(java.util.Locale.ROOT, "%.2f EUR%n", elemento.costeAlquiler(3));
+            }
             System.out.println();
             System.out.println("=== Encapsulación ===");
             try {
@@ -845,7 +891,7 @@ La primera frase de cada comentario es el resumen que aparece en los listados. S
 Para generar la web, desde la carpeta del proyecto:
 
 ```powershell
-javadoc -encoding UTF-8 -d docs-api -sourcepath src modelo app
+javadoc -encoding UTF-8 -d docs-api -sourcepath src/main/java modelo app
 ```
 
 Se crea la carpeta `docs-api/`; abre `index.html` en el navegador.
@@ -854,16 +900,23 @@ Se crea la carpeta `docs-api/`; abre `index.html` en el navegador.
 
 Descarga el proyecto completo, con su `README.md`, listo para abrir en un IDE o compilar desde la terminal:
 
-[:material-folder-zip-outline: alquiler-vehiculos.zip](../descargas/caso-practico/alquiler-vehiculos.zip){ .md-button .md-button--primary }
+[:material-folder-zip-outline: alquiler-vehiculos.zip](../descargas/caso-practico/alquiler-vehiculos.zip){ .md-button .md-button--primary download="alquiler-vehiculos.zip" }
 
 Descomprímelo y, desde la carpeta `alquiler-vehiculos`, compila y ejecuta:
 
 ```powershell
-javac -encoding UTF-8 -d out src/modelo/*.java src/app/*.java
+javac --release 21 -encoding UTF-8 -d out src/main/java/modelo/*.java src/main/java/app/*.java
 java -cp out app.Main
 ```
 
 `-d out` deja los `.class` en la carpeta `out` (con una subcarpeta por paquete), `-cp out` indica dónde buscarlos y se ejecuta el nombre **completo** de la clase: `app.Main`.
+
+También puedes compilar con Maven y ejecutar la clase principal:
+
+```powershell
+mvn clean package
+java -cp target/classes app.Main
+```
 
 ## 7.7. Salida del programa
 
@@ -877,7 +930,7 @@ java -cp out app.Main
 Vehiculo{matricula=5671BCD, marca=Ford, modelo=Focus, color=rojo, velocidad=0 km/h} | Coche{puertas=5}
 
 === Velocidades ===
-5671BCD circula a 180 km/h
+5671BCD circula a 220 km/h
 4410KLM circula a 0 km/h
 1234XYZ circula a 90 km/h
 
@@ -886,11 +939,18 @@ Ana paga 145.5 EUR por Ford Focus
 Luis paga 220.0 EUR por Volvo FH
 Total: 365.5 EUR
 
+=== Catálogo alquilable ===
+120.00 EUR
+305.00 EUR
+15.00 EUR
+
 === Encapsulación ===
 Error: El vehículo está parado: hay que ponerlo en marcha
 ```
 
-Fíjate en las velocidades: se ha pedido acelerar 200 km/h a los dos vehículos en marcha y **cada uno ha respondido a su manera**, el coche con su límite de 180 km/h y el camión con el suyo de 90 km/h, sin que el bucle sepa de qué tipo es cada uno.
+Fíjate en las velocidades: se ha pedido aumentar la velocidad en 250 km/h a los dos vehículos en marcha y **cada uno ha respondido a su manera**, el coche con su límite de 220 km/h y el camión con el suyo de 90 km/h, sin que el bucle sepa de qué tipo es cada uno.
+
+![Cálculo de la facturación de los dos alquileres](../img/caso-practico-facturacion.svg)
 
 ## 7.8. Dónde aparece cada concepto
 
@@ -907,7 +967,7 @@ Fíjate en las velocidades: se ha pedido acelerar 200 km/h a los dos vehículos 
 | **Encapsulación** | Atributos privados; `acelerar()` lanza excepciones si se usa mal; la lista de la flota es de solo lectura |
 | **Herencia** | `Coche extends Vehiculo`, `Camion extends Vehiculo`; `super(...)` en los constructores |
 | **Redefinición** | `getVelocidadMaxima()` y `costeAlquiler()` en `Camion`, `toString()` en las subclases |
-| **Polimorfismo** | El bucle de velocidades y el de facturación tratan a todos como `Vehiculo` y cada uno responde a su manera |
+| **Polimorfismo** | El bucle de movimiento usa referencias `Vehiculo`; el catálogo usa referencias `Alquilable`; `Alquiler` delega el cálculo en el vehículo |
 | **Clase abstracta** | `Vehiculo` no se puede instanciar y deja `costeAlquiler()` sin implementar |
 | **Interfaz** | `Alquilable`, cumplida por `Vehiculo` y por `PlazaGaraje` |
 | **Asociación** | `Alquiler → Vehiculo` y `Alquiler → Conductor`, con cardinalidad `* → 1` |
@@ -961,6 +1021,7 @@ Un programa orientado a objetos es una **colección de clases cuyos objetos cola
 
     ```java
     // En Conductor
+    // Añadir import java.util.List; e import java.util.ArrayList; al inicio del archivo.
     private final List<Alquiler> alquileres = new ArrayList<>();
 
     void registrar(Alquiler alquiler) {
@@ -979,7 +1040,7 @@ Un programa orientado a objetos es una **colección de clases cuyos objetos cola
     this.conductor.registrar(this);
     ```
 
-    **El cuidado:** hay que mantener **coherentes los dos sentidos**. Si el alquiler apunta a `ana`, `ana` debe tener ese alquiler en su lista. Por eso el registro lo hace el propio constructor y el método `registrar` no es público: tiene visibilidad de **paquete** (sin modificador), así que solo `Alquiler`, que está en el mismo paquete `modelo`, puede llamarlo.
+    **El cuidado:** hay que mantener **coherentes los dos sentidos**. Si el alquiler apunta a `ana`, `ana` debe tener ese alquiler en su lista. Por eso el registro lo hace el propio constructor y el método `registrar` no es público: tiene visibilidad de **paquete** (sin modificador), así que cualquier clase del mismo paquete `modelo` puede llamarlo; las de otros paquetes no.
 
 **Actividad 3.** Añade a `Flota` un método `vehiculoMasPotente()` que devuelva el vehículo con mayor potencia (o `null` si la flota está vacía).
 
@@ -1000,7 +1061,7 @@ Un programa orientado a objetos es una **colección de clases cuyos objetos cola
 **Actividad 4.** Crea un nuevo paquete `servicio` con una clase `Facturacion` que tenga un método estático `total(List<Alquiler> alquileres)` y devuelva la suma de los totales. Tendrás que importar las clases del paquete `modelo`.
 
 ??? success "Solución"
-    El archivo va en `src/servicio/Facturacion.java`:
+    El archivo va en `src/main/java/servicio/Facturacion.java`:
 
     ```java
     // servicio/Facturacion.java

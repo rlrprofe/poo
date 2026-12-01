@@ -1,20 +1,97 @@
 # 2. Objetos
 
-En el [capítulo 1](01-clases.md) definimos la **plantilla**: la clase `Coche`. Ahora vamos a **usarla**: fabricar coches concretos, cada uno con sus valores, y hacer que hagan cosas.
+En el [capítulo anterior](01-clases.md) estudiamos cómo definir una clase en Java, estableciendo los atributos que representan su estructura, los métodos que definen su comportamiento y los constructores que permiten inicializar sus objetos.
 
-## 2.1. Qué es un objeto
+En este capítulo estudiaremos cómo crear objetos a partir de una clase, cómo interactuar con ellos mediante la invocación de métodos y cómo gestiona Java las referencias a los objetos durante la ejecución de un programa.
 
-Un **objeto** es una **instancia de una clase**, creada en tiempo de ejecución. Es un «paquete» de software independiente que contiene **un valor para cada atributo** de la clase y puede recibir los **mensajes** que definen sus métodos.
+Continuaremos utilizando la clase `Coche` desarrollada en el capítulo anterior como ejemplo de referencia.
 
-Puede representar algo **real** (un coche, un alumno) o algo **abstracto** (una factura, un alquiler). Todo objeto se caracteriza por tres cosas:
+## 2.1. Concepto de objeto
 
-| Característica | Qué es | En un `Coche` |
+Un **objeto** es una instancia de una clase que se crea durante la ejecución de un programa.
+
+Mientras que una clase define la estructura y el comportamiento común de sus objetos, cada objeto constituye una instancia concreta de esa clase y dispone de sus propios valores en los atributos de instancia.
+
+Los objetos pueden representar tanto entidades del mundo real, como un coche, un alumno o un producto, como entidades abstractas, como una reserva, una operación bancaria o una conexión a una base de datos.
+
+### Diferencias entre clase y objeto
+
+Una clase define un modelo a partir del cual podemos crear objetos. Cada objeto representa una instancia concreta de dicho modelo.
+
+Por ejemplo, la clase `Coche` define los atributos y métodos comunes a todos los coches que queremos representar en nuestro programa.
+
+A partir de esta clase podemos crear diferentes objetos, cada uno con sus propios valores de matrícula, marca, modelo, color, potencia y velocidad.
+
+| Clase | Objeto |
+|---|---|
+| Define un modelo o plantilla. | Es una instancia concreta de una clase. |
+| Define los atributos y métodos. | Dispone de sus propios valores en los atributos de instancia y puede ejecutar los métodos de su clase. |
+| Define un tipo de referencia en Java. | Es una instancia de ese tipo. |
+| Se declara mediante la palabra reservada `class`. | Se crea habitualmente mediante el operador `new`. |
+| Ejemplo: clase `Coche`. | Ejemplo: un Ford Focus de color rojo. |
+
+!!! important "Una clase, múltiples objetos"
+
+    A partir de una misma clase podemos crear múltiples objetos.
+
+    Todos ellos comparten la estructura y el comportamiento definidos en la clase, pero cada objeto tiene su propia identidad y puede presentar un estado diferente.
+
+### Identidad, estado y comportamiento
+
+Todo objeto se caracteriza por tres aspectos fundamentales:
+
+| Característica | Descripción | Ejemplo en un objeto de la clase `Coche` |
 |---|---|---|
-| **Identidad** | Lo distingue de cualquier otro objeto | Es *ese* coche y no otro |
-| **Estado** | Los valores que tienen sus atributos en un instante | Rojo, 130 CV, a 60 km/h, en marcha |
-| **Comportamiento** | Lo que puede hacer, definido por los métodos de su clase | Arrancar, acelerar, frenar |
+| **Identidad** | Permite distinguir un objeto de cualquier otro, independientemente de los valores de sus atributos. | Dos objetos `Coche` creados de forma independiente tienen identidades diferentes. |
+| **Estado** | Conjunto de valores de los atributos de instancia en un momento determinado. | Color rojo, potencia de 130 CV, velocidad de 60 km/h y motor en marcha. |
+| **Comportamiento** | Conjunto de operaciones que puede realizar un objeto, definidas mediante los métodos de su clase. | Arrancar, acelerar, frenar o consultar su velocidad. |
 
-Durante la ejecución de un programa se crean muchos objetos que **colaboran** entre sí.
+#### Identidad
+
+Cada objeto posee una identidad propia que permite distinguirlo de los demás objetos existentes durante la ejecución del programa.
+
+Dos objetos pueden pertenecer a la misma clase y tener exactamente los mismos valores en sus atributos, pero seguir siendo objetos diferentes.
+
+!!! note "Identidad del objeto y atributos identificativos"
+
+    En nuestro modelo, la matrícula permite identificar un vehículo del mundo real.
+
+    Sin embargo, la identidad de un objeto en Java es independiente de los valores de sus atributos.
+
+    Por tanto, es posible crear dos objetos diferentes de la clase `Coche` que tengan asignada la misma matrícula.
+
+#### Estado
+
+El estado de un objeto viene determinado por los valores de sus atributos de instancia en un momento concreto.
+
+Este estado puede modificarse durante la ejecución del programa mediante las operaciones que realiza el objeto.
+
+Por ejemplo, si un coche circula a 60 km/h y aumenta su velocidad en 20 km/h, su estado experimenta el siguiente cambio:
+
+| Atributo | Estado inicial | Estado final |
+|---|---|---|
+| `matricula` | `5671BCD` | `5671BCD` |
+| `color` | `rojo` | `rojo` |
+| `velocidad` | 60 km/h | 80 km/h |
+| `enMarcha` | `true` | `true` |
+
+Aunque el estado del objeto ha cambiado, su identidad permanece inalterada.
+
+#### Comportamiento
+
+El comportamiento de un objeto viene definido por los métodos de su clase.
+
+Estos métodos permiten realizar operaciones, consultar información o modificar el estado del objeto de acuerdo con las reglas establecidas en su implementación.
+
+Por ejemplo, un objeto de la clase `Coche` puede realizar operaciones como:
+
+- Poner el motor en marcha mediante `ponerEnMarcha()`.
+- Aumentar su velocidad mediante `acelerar()`.
+- Reducir su velocidad mediante `frenar()`.
+- Consultar su velocidad mediante `getVelocidad()`.
+- Modificar su color mediante `pintar()`.
+
+Durante la ejecución de un programa orientado a objetos, los objetos pueden interactuar entre sí mediante la invocación de métodos para llevar a cabo las operaciones necesarias para resolver el problema.
 
 ## 2.2. Crear objetos: la instanciación
 
@@ -59,6 +136,37 @@ Coches creados: 3
 Muchas instancias de una misma clase pueden existir **simultáneamente** en memoria, cada una con **sus propios valores**. Observa que al acelerar `coche1` no cambia la velocidad de `coche2`.
 
 La última línea usa el método estático `Coche.getTotalCoches()`: se invoca con el **nombre de la clase** porque el contador es de la clase, no de un objeto.
+
+??? example "Ejemplo complementario: simulación de un coche en movimiento"
+
+    A partir de la clase `Coche` podemos desarrollar un programa que represente visualmente el comportamiento de sus objetos mediante una animación en la consola.
+
+    Durante la simulación se puede observar cómo cambia el estado de un objeto al invocar sus métodos:
+
+    - `ponerEnMarcha()`: pone el motor en marcha.
+    - `acelerar(10)`: incrementa la velocidad en 10 km/h.
+    - `frenar(10)`: reduce la velocidad en 10 km/h.
+    - `getVelocidad()`: permite consultar la velocidad actual.
+    - `parar()`: detiene el coche y apaga el motor.
+
+    La animación utiliza la velocidad devuelta por `getVelocidad()` para representar el desplazamiento del coche en la consola.
+
+    !!! important "Objetivo del ejemplo"
+
+        El objetivo es visualizar cómo la invocación de métodos permite consultar y modificar el estado de un objeto. Se reutiliza la clase `Coche` del capítulo anterior sin modificarla.
+
+        El código encargado de la animación utiliza técnicas adicionales que no forman parte de los contenidos de este capítulo y que no es necesario comprender en este momento.
+
+    [:material-download: Descargar simulación de coches (ZIP)](../descargas/SimulacionCoches.zip){ .md-button .md-button--primary download="SimulacionCoches.zip" }
+
+    Descomprime el fichero ZIP, abre la carpeta en Visual Studio Code y ejecuta la clase `SimulacionCoches` desde la terminal integrada. También puedes utilizar los siguientes comandos desde el directorio que contiene ambos ficheros Java:
+
+    ```bash
+    javac -encoding UTF-8 Coche.java SimulacionCoches.java
+    java SimulacionCoches
+    ```
+
+    La animación requiere una terminal compatible con secuencias ANSI.
 
 ## 2.3. Mensajes: cómo colaboran los objetos
 

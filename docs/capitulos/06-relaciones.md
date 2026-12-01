@@ -1,6 +1,8 @@
 # 6. Relaciones entre objetos
 
-## 6.1. Más allá de la herencia
+En este capítulo estudiaremos cómo se relacionan los objetos de una aplicación y cómo representar esas relaciones mediante UML. Continuaremos con el sistema de alquiler de vehículos.
+
+## 6.1. Relaciones entre clases y objetos
 
 Hasta ahora hemos visto una relación entre **clases**: la herencia («un `Coche` *es un* `Vehiculo`»). Pero un programa real está formado por objetos que **colaboran** entre sí, y esa colaboración también hay que modelarla.
 
@@ -21,7 +23,9 @@ En ninguno de estos casos hay un «es-un». Son relaciones de tipo «**tiene-un*
 | **Composición** | ¿Y *forma parte* de X y no tiene sentido sin X? | Un `Alquiler` tiene `Extra`s |
 | **Dependencia** | ¿X *usa* a Y solo en un momento concreto? | Una `EstacionITV` inspecciona un `Vehiculo` |
 
-Las cuatro últimas, de la más débil a la más fuerte, son las **relaciones entre objetos**. Las vemos una a una.
+Una relación entre clases describe los vínculos posibles entre sus instancias. Un enlace es un vínculo concreto entre dos objetos. La agregación y la composición son formas de asociación todo-parte; la dependencia expresa que un elemento utiliza otro. No constituyen una escala estricta de intensidad.
+
+![Relaciones y símbolos UML](../img/relaciones-tipos.svg)
 
 ## 6.2. Asociación
 
@@ -53,7 +57,7 @@ public class Conductor {
     }
 
     public void asignar(Vehiculo vehiculo) {
-        this.vehiculoAsignado = vehiculo;
+        this.vehiculoAsignado = java.util.Objects.requireNonNull(vehiculo);
     }
 
     public void liberarVehiculo() {
@@ -95,14 +99,16 @@ Ana conduce Ford Focus (5671BCD)
 true
 ```
 
-### Navegabilidad
+![Asociación entre instancias](../img/relaciones-asociacion.svg)
+
+### Navegabilidad de la asociación
 
 En el ejemplo, `Conductor` conoce a `Vehiculo`, pero `Vehiculo` **no sabe** quién lo conduce. La asociación se puede recorrer en **un solo sentido**: es **unidireccional**. Si también quisiéramos preguntarle a un vehículo por su conductor, añadiríamos un atributo `Conductor` en `Vehiculo` y la asociación sería **bidireccional**.
 
 !!! tip "Elige el menor número de sentidos posible"
     Cada sentido que se añade hay que mantenerlo coherente (si `ana` conduce el coche, el coche debe saber que lo conduce `ana`). Por eso conviene empezar con asociaciones unidireccionales y añadir el otro sentido solo cuando haga falta.
 
-## 6.3. Cardinalidad
+## 6.3. Multiplicidad y navegabilidad
 
 La **cardinalidad** (o multiplicidad) indica **cuántos objetos** de una clase pueden estar relacionados con un objeto de la otra. Se escribe junto a cada extremo de la relación.
 
@@ -112,7 +118,11 @@ La **cardinalidad** (o multiplicidad) indica **cuántos objetos** de una clase p
 | `0..1` | Cero o uno (opcional) | Un `Conductor` tiene, como mucho, un vehículo asignado |
 | `*` ó `0..*` | Cero o muchos | Una `Flota` puede tener cero o muchos vehículos |
 | `1..*` | Uno o muchos (al menos uno) | Un `Taller` emplea al menos un `Mecanico` (actividad 2) |
-| `3..5` | Un rango concreto | Un `Coche` tiene entre 3 y 5 puertas |
+| `3..5` | Un rango concreto | Un equipo tiene entre 3 y 5 integrantes |
+
+La multiplicidad de cada extremo indica cuántas instancias de ese extremo pueden vincularse con una instancia del extremo opuesto.
+
+![Lectura de multiplicidades](../img/relaciones-multiplicidad.svg)
 
 Se leen en los dos sentidos. En `Conductor "0..*" --> "0..1" Vehiculo`:
 
@@ -126,11 +136,11 @@ Se leen en los dos sentidos. En `Conductor "0..*" --> "0..1" Vehiculo`:
 | `1` ó `0..1` | Un atributo simple (`Vehiculo vehiculo`). Si es `0..1`, puede valer `null` |
 | `*` ó `1..*` | Una colección: `List<Vehiculo>` (o un array si el tamaño es fijo) |
 
-Veremos la colección en la siguiente sección, con la clase `Flota`.
+Veremos la colección en la siguiente sección, con la clase `Flota`. Una lista no impone por sí sola el mínimo 1 ni evita duplicados; estas restricciones deben programarse. Para una referencia obligatoria, el constructor debe rechazar `null`.
 
-## 6.4. Agregación y composición
+## 6.4. Agregación
 
-Ambas modelan una relación **todo-parte** («X *tiene* Y»). Lo que las distingue es **de quién depende la vida de la parte**.
+La agregación compartida representa una relación todo-parte sin imponer propiedad exclusiva ni destrucción conjunta. Su significado concreto depende del modelo.
 
 ### Agregación: una flota y sus vehículos
 
@@ -156,7 +166,7 @@ public class Flota {
     }
 
     public void incorporar(Vehiculo vehiculo) {
-        vehiculos.add(vehiculo);                  // el vehículo se crea FUERA de la flota
+        vehiculos.add(java.util.Objects.requireNonNull(vehiculo));                  // el vehículo se crea FUERA de la flota
     }
 
     public void retirar(Vehiculo vehiculo) {
@@ -169,7 +179,7 @@ public class Flota {
 
     public Vehiculo buscarPorMatricula(String matricula) {
         for (Vehiculo v : vehiculos) {
-            if (v.getMatricula().equals(matricula)) {
+            if (java.util.Objects.equals(v.getMatricula(), matricula)) {
                 return v;
             }
         }
@@ -177,6 +187,9 @@ public class Flota {
     }
 
     public double costeTotal(int dias) {
+        if (dias <= 0) {
+            throw new IllegalArgumentException("Los días deben ser positivos");
+        }
         double total = 0;
         for (Vehiculo v : vehiculos) {
             total += v.costeAlquiler(dias);       // polimorfismo (capítulo 5)
@@ -193,7 +206,7 @@ public class Flota {
 Observa tres detalles:
 
 - Los vehículos **llegan desde fuera** (`incorporar(Vehiculo)`): la flota no los crea.
-- La lista es `private` y `getVehiculos()` devuelve una vista de **solo lectura**: es la encapsulación del [capítulo 3](03-encapsulacion.md) aplicada a una colección.
+- La lista es `private` y `getVehiculos()` devuelve una vista de **solo lectura**: es la encapsulación del [capítulo 3](03-encapsulacion.md) aplicada a una colección. La vista refleja cambios de la lista original y no impide modificar los vehículos contenidos.
 - `costeTotal()` recorre la lista de `Vehiculo` y cada uno responde a su manera: el polimorfismo del [capítulo 5](05-polimorfismo.md) en acción.
 
 ```java
@@ -226,11 +239,15 @@ Tras retirar el Ibiza: 2 vehículos
 El Ibiza sigue existiendo: Seat Ibiza
 ```
 
-La última línea es la clave de la agregación: al sacar el Ibiza de la flota, **el objeto sigue vivo**.
+La última línea muestra que retirar el Ibiza no elimina el objeto: la variable `ibiza` conserva su referencia.
 
-### Composición: un alquiler y sus extras
+![Vehículo independiente de la flota](../img/relaciones-agregacion.svg)
 
-En la **composición** las partes **no tienen sentido sin el todo**: nacen con él y mueren con él. Un extra («GPS durante 3 días», «silla infantil durante 3 días») solo existe como parte de un alquiler concreto; si se cancela el alquiler, esos extras dejan de existir. Por eso el **todo crea a sus partes** y **no las comparte** con nadie.
+## 6.5. Composición
+
+### Un alquiler y sus extras
+
+En la **composición**, cada parte pertenece como máximo a un todo compuesto a la vez. Si se elimina el todo, se eliminan las partes que todavía le pertenecen en el modelo. Un extra («GPS durante 3 días», «silla infantil durante 3 días») solo existe como parte de un alquiler concreto; si se cancela el alquiler, esos extras dejan de existir. En este ejemplo el todo crea sus partes y no las comparte. No es obligatorio crearlas dentro del constructor: lo esencial es la propiedad y el ciclo de vida definidos por el modelo. Java no destruye objetos automáticamente al eliminar una relación; el recolector recupera objetos que ya no son alcanzables.
 
 ```java
 // Extra.java
@@ -240,7 +257,10 @@ public class Extra {
     private final double precioDia;
 
     public Extra(String descripcion, double precioDia) {
-        this.descripcion = descripcion;
+        if (!Double.isFinite(precioDia) || precioDia < 0) {
+            throw new IllegalArgumentException("Precio diario no válido");
+        }
+        this.descripcion = java.util.Objects.requireNonNull(descripcion);
         this.precioDia = precioDia;
     }
 
@@ -270,8 +290,8 @@ public class Alquiler {
         if (dias <= 0) {
             throw new IllegalArgumentException("El alquiler debe ser de al menos un día");
         }
-        this.vehiculo = vehiculo;
-        this.conductor = conductor;
+        this.vehiculo = java.util.Objects.requireNonNull(vehiculo);
+        this.conductor = java.util.Objects.requireNonNull(conductor);
         this.dias = dias;
     }
 
@@ -300,6 +320,8 @@ public class Alquiler {
     }
 }
 ```
+
+![Extras pertenecientes al alquiler](../img/relaciones-composicion.svg)
 
 Fíjate en la diferencia con `Flota.incorporar(Vehiculo)`: aquí **no se recibe un `Extra` ya creado**, sino los datos para que el propio `Alquiler` lo cree con `new`. Nadie fuera del alquiler tiene una referencia a esos extras.
 
@@ -332,6 +354,8 @@ Observa también que el `Alquiler` **asocia** un `Vehiculo` y un `Conductor` (ex
 
 ### Cómo decidir entre agregación y composición
 
+![Comparación de propiedad y ciclo de vida](../img/relaciones-todo-parte.svg)
+
 Hazte estas preguntas sobre la **parte**:
 
 | Pregunta | Si la respuesta es sí… |
@@ -343,9 +367,9 @@ Hazte estas preguntas sobre la **parte**:
 
 Muchas veces **depende del contexto del problema**: en una aplicación de alquiler los extras son parte de un alquiler (composición), pero en una tienda de accesorios con inventario propio, un GPS existe por sí mismo y sería una agregación. No hay una respuesta única: hay que justificar la elección con el enunciado.
 
-## 6.5. Dependencia
+## 6.6. Dependencia
 
-La **dependencia** es la relación **más débil**: una clase **usa** a otra de forma **puntual**, normalmente porque recibe un objeto como **parámetro** de un método (o lo crea o devuelve), pero **no lo guarda** como atributo.
+La **dependencia** indica que un cambio en un elemento puede afectar a otro: una clase **usa** a otra de forma **puntual**, normalmente porque recibe un objeto como **parámetro** de un método (o lo crea o devuelve), pero **no lo guarda** como atributo.
 
 ```java
 // EstacionITV.java
@@ -355,12 +379,14 @@ public class EstacionITV {
         if (vehiculo.isEnMarcha()) {
             return vehiculo.getMatricula() + ": no se puede inspeccionar con el vehículo en marcha";
         }
-        return vehiculo.getMatricula() + ": ITV favorable";
+        return vehiculo.getMatricula() + ": Comprobación de motor superada";
     }
 }
 ```
 
-La estación de ITV no «tiene» ningún vehículo: lo conoce solo mientras dura la llamada. Si cambia la clase `Vehiculo` (por ejemplo, desaparece `isEnMarcha()`), `EstacionITV` dejará de compilar: de ahí el nombre, **depende** de ella.
+![Dependencia mediante un parámetro](../img/relaciones-dependencia.svg)
+
+Esta comprobación es una simulación didáctica, no una inspección técnica real. La estación de ITV no «tiene» ningún vehículo: lo conoce solo mientras dura la llamada. Si cambia la clase `Vehiculo` (por ejemplo, desaparece `isEnMarcha()`), `EstacionITV` dejará de compilar: de ahí el nombre, **depende** de ella.
 
 ```java
 // PruebaDependencia.java
@@ -377,18 +403,18 @@ public class PruebaDependencia {
 ```
 
 ```text
-5671BCD: ITV favorable
+5671BCD: Comprobación de motor superada
 5671BCD: no se puede inspeccionar con el vehículo en marcha
 ```
 
-## 6.6. ¿Qué relación uso?
+## 6.7. Comparación y criterios de diseño
 
-Un criterio práctico para decidir, de más fuerte a más débil:
+Un criterio orientativo basado en el significado del dominio, no únicamente en cómo se escribe el código:
 
 ```mermaid
 flowchart TD
     A{"¿X es un caso<br>particular de Y?"} -->|Sí| H["Herencia"]
-    A -->|No| B{"¿X guarda a Y<br>como atributo?"}
+    A -->|No| B{"¿Existe un vínculo<br>estructural entre X e Y?"}
     B -->|No| D["Dependencia<br>(parámetro, variable local)"]
     B -->|Sí| C{"¿Y es parte de X?"}
     C -->|No| S["Asociación"]
@@ -410,7 +436,7 @@ Un error muy común es usar herencia cuando lo correcto es una relación todo-pa
 
 Si la frase «X es un Y» suena rara, probablemente la relación no es de herencia.
 
-## 6.7. En UML
+## 6.8. Representación de relaciones en UML
 
 Cada relación tiene su propio símbolo. Fíjate en el rombo: **vacío** para la agregación y **relleno** para la composición; el rombo se dibuja en el lado del **todo**.
 
@@ -447,7 +473,7 @@ classDiagram
     Vehiculo <|-- Coche
     Vehiculo <|-- Camion
     Conductor "*" --> "0..1" Vehiculo : tiene asignado
-    Flota "1" o-- "0..*" Vehiculo : agrupa
+    Flota "0..1" o-- "0..*" Vehiculo : agrupa
     Alquiler "*" --> "1" Vehiculo : de
     Alquiler "*" --> "1" Conductor : para
     Alquiler "1" *-- "0..*" Extra : incluye
@@ -463,7 +489,15 @@ classDiagram
 | Dependencia | Flecha abierta (`..>`) | **Discontinua** |
 
 !!! info "Atributos que son relaciones"
-    En UML, un atributo cuyo tipo es otra clase del modelo (como `List<Vehiculo>` en `Flota`) **no se escribe** en el compartimento de atributos: se representa con la **relación** correspondiente. Por eso en `Flota` no aparece `vehiculos`, sino la línea con rombo hacia `Vehiculo`.
+    En UML, un atributo cuyo tipo es otra clase del modelo (como `List<Vehiculo>` en `Flota`) puede omitirse en el compartimento de atributos para evitar duplicar información cuando se representa con la **relación** correspondiente. Por eso en `Flota` no aparece `vehiculos`, sino la línea con rombo hacia `Vehiculo`.
+
+## 6.9. Ejemplo completo: sistema de gestión de alquileres
+
+El proyecto reúne las clases del capítulo 5 y las nuevas clases `Conductor`, `Flota`, `Extra`, `Alquiler` y `EstacionITV`. Los cuatro programas de prueba permiten ejecutar cada relación por separado.
+
+[:material-download: Descargar ejemplo Java completo](../descargas/RelacionesAlquiler.zip){ .md-button .md-button--primary download="RelacionesAlquiler.zip" }
+
+Descomprime el ZIP, abre la carpeta en VS Code con JDK 21 y ejecuta la clase de prueba que corresponda.
 
 ## Resumen del capítulo
 
@@ -471,7 +505,7 @@ classDiagram
 - **Asociación**: un objeto conoce a otro de forma duradera; puede ser unidireccional o bidireccional.
 - **Cardinalidad**: cuántos objetos intervienen en cada extremo (`1`, `0..1`, `*`, `1..*`); con máximo mayor que 1 se usa una colección.
 - **Agregación**: todo-parte donde la parte **existe por sí misma** (rombo hueco).
-- **Composición**: todo-parte donde la parte **depende del todo** y este la crea (rombo relleno).
+- **Composición**: todo-parte donde la parte pertenece exclusivamente al todo mientras está vinculada (rombo relleno).
 - **Dependencia**: uso puntual, sin atributo (flecha discontinua).
 - Si «X es un Y» no tiene sentido, no uses herencia.
 
@@ -510,7 +544,7 @@ classDiagram
         class Vehiculo {
             <<abstract>>
         }
-        Taller "1" o-- "1..*" Mecanico : emplea
+        Taller "0..1" o-- "1..*" Mecanico : emplea
         Taller "1" *-- "0..*" Reparacion : registra
         Reparacion "*" --> "1" Mecanico : realizada por
         Reparacion "*" --> "1" Vehiculo : sobre
@@ -532,3 +566,18 @@ classDiagram
     }
     ```
     Se recorre la colección y se pregunta a cada `Vehiculo` por su estado: la flota **no necesita saber** de qué tipo es cada uno.
+
+
+**Actividad 4.** Explica por qué `getVehiculos().clear()` no está permitido, pero `getVehiculos().get(0).pintar("verde")` sí puede ejecutarse si hay vehículos.
+
+??? success "Solución"
+    La vista impide modificar la estructura de la lista, pero los objetos referenciados siguen siendo modificables.
+
+**Actividad 5.** Dibuja una asociación entre `Cliente` y `Reserva`: cada reserva pertenece a un cliente y un cliente puede tener cero o muchas reservas.
+
+??? success "Solución"
+    ```mermaid
+    classDiagram
+        Reserva "0..*" --> "1" Cliente
+    ```
+    La referencia al cliente debe ser obligatoria en cada reserva.

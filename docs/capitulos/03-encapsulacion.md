@@ -1,16 +1,106 @@
 # 3. Encapsulación
 
-## 3.1. La idea: una caja con botones
+En los capítulos anteriores hemos estudiado cómo definir clases, crear objetos e interactuar con ellos mediante la invocación de métodos.
 
-Cuando conduces no necesitas saber cómo funciona el motor: te basta con el volante, el acelerador y los pedales. Esos mandos son la **interfaz** del coche; el motor es su **implementación**, y queda oculta. Gracias a eso puedes conducir cualquier coche y, además, el fabricante puede cambiar el motor sin que tengas que aprender a conducir de nuevo.
+Sin embargo, al diseñar una clase no solo debemos determinar qué atributos y métodos necesita, sino también establecer qué elementos pueden ser utilizados desde otras clases y cuáles deben permanecer restringidos al uso interno.
 
-La **encapsulación** (u **ocultamiento de información**) aplica esa idea a los objetos:
+En este capítulo estudiaremos la **encapsulación**, uno de los principios fundamentales de la programación orientada a objetos, que permite organizar los datos y las operaciones de una clase, controlar el acceso a sus miembros y proteger el estado de sus objetos.
 
-- Los **datos** (atributos) de un objeto normalmente están **ocultos**: solo se pueden tocar desde dentro del propio objeto.
-- Algunas **operaciones** son accesibles desde fuera y constituyen los **servicios** que el objeto ofrece a los demás.
-- Otras operaciones también están ocultas: son utilidades internas que el objeto usa para hacer su trabajo.
+Continuaremos utilizando la clase `Coche` desarrollada en los capítulos anteriores para analizar cómo aplicar este principio en Java.
 
-Los demás objetos solo ven el «qué» (los servicios), nunca el «cómo».
+## 3.1. Concepto de encapsulación
+
+La **encapsulación** es un principio de la programación orientada a objetos que consiste en agrupar los datos y las operaciones que trabajan sobre ellos en una misma unidad, la clase, estableciendo mecanismos que permiten controlar el acceso a sus miembros.
+
+Mediante la encapsulación, una clase determina qué información y operaciones están disponibles desde el exterior y cuáles forman parte de su implementación interna.
+
+De esta forma, los objetos pueden utilizarse a través de las operaciones que proporciona su clase, sin necesidad de conocer cómo están implementadas internamente.
+
+Podemos representar gráficamente este concepto mediante un objeto de la clase `Coche`:
+
+![Representación gráfica de la encapsulación de un objeto de la clase Coche](../img/encapsulacion-coche.png)
+
+En la figura, el círculo interior representa los atributos privados que almacenan el estado del objeto, mientras que el anillo exterior muestra algunas de las operaciones públicas que permiten interactuar con él. El acceso a los datos se controla mediante los métodos de la clase, sin necesidad de conocer los detalles de su implementación interna.
+
+Esta es una representación conceptual simplificada: no muestra todos los miembros de la clase ni representa la distribución real del objeto en memoria.
+
+### Encapsulación y ocultación de información
+
+Aunque están estrechamente relacionados, la encapsulación y la ocultación de información son conceptos que conviene distinguir.
+
+| Concepto | Descripción |
+|---|---|
+| **Encapsulación** | Agrupa los datos y las operaciones relacionadas con ellos en una misma unidad y permite controlar el acceso a sus miembros. |
+| **Ocultación de información** (*information hiding*) | Consiste en mantener ocultos aquellos detalles internos de implementación que no necesitan conocer los usuarios de una clase. |
+
+En Java, los modificadores de acceso permiten aplicar estos principios estableciendo diferentes niveles de visibilidad para los miembros de una clase.
+
+!!! example "Ejemplo del mundo real"
+
+    Para conducir un coche no es necesario conocer el funcionamiento interno de su motor, su sistema de transmisión o su sistema de frenado.
+
+    El conductor utiliza determinados elementos, como el volante, el acelerador y el pedal del freno, que le permiten interactuar con el vehículo.
+
+    Los mecanismos internos realizan las operaciones necesarias en respuesta a las acciones del conductor.
+
+    De forma similar, en programación orientada a objetos podemos utilizar los métodos que proporciona una clase sin necesidad de conocer los detalles de su implementación.
+
+### Interfaz pública e implementación interna
+
+Desde el punto de vista del diseño de una clase, podemos distinguir dos partes:
+
+- **Interfaz pública:** conjunto de miembros accesibles públicamente que permiten utilizar la clase e interactuar con sus objetos.
+- **Implementación interna:** datos, algoritmos y mecanismos utilizados por la clase para realizar sus operaciones.
+
+Por ejemplo, en la clase `Coche`, los métodos `ponerEnMarcha()`, `acelerar()`, `frenar()` y `getVelocidad()` forman parte de su interfaz pública.
+
+Sin embargo, los atributos que almacenan la velocidad y el estado del motor, así como los mecanismos utilizados para validar y modificar estos valores, forman parte de su implementación interna.
+
+```mermaid
+flowchart LR
+    A["Código de otras clases"]
+    subgraph C["Clase Coche"]
+        direction TB
+        subgraph I["Interfaz pública"]
+            M1["ponerEnMarcha()"]
+            M2["acelerar()"]
+            M3["frenar()"]
+            M4["getVelocidad()"]
+        end
+        subgraph P["Implementación interna"]
+            D1["Atributos privados"]
+            D2["Validaciones"]
+            D3["Métodos auxiliares privados"]
+        end
+        I --> P
+    end
+    A --> I
+```
+
+El código de otras clases utiliza las operaciones de la interfaz pública. La clase es responsable de gestionar sus datos internos y realizar las operaciones correspondientes.
+
+!!! note "Interfaz pública de una clase"
+
+    En este contexto, el término interfaz pública hace referencia al conjunto de miembros públicos que una clase ofrece para su utilización.
+
+    No debe confundirse con el tipo `interface` de Java, que estudiaremos en capítulos posteriores.
+
+### Objetivos de la encapsulación
+
+La aplicación de este principio permite:
+
+- Controlar el acceso a los datos de los objetos.
+- Proteger su estado frente a modificaciones no válidas.
+- Ocultar detalles internos de implementación.
+- Definir claramente las operaciones disponibles desde el exterior.
+- Reducir la dependencia entre las diferentes clases de una aplicación.
+- Facilitar el mantenimiento y la evolución del código.
+
+!!! important "Idea fundamental"
+
+    Una clase no debe exponer todos sus datos y operaciones, sino únicamente aquellos elementos necesarios para su utilización.
+
+    Los detalles internos deben permanecer ocultos siempre que no exista una razón para permitir su acceso.
 
 ## 3.2. Modificadores de acceso
 
